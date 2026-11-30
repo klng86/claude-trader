@@ -430,3 +430,25 @@ Rules for this account:
 **Lesson:** the 25 Nov rescue review ran on an intraday low and a Thursday-Friday rebound followed. The rule (rotate only with a clear edge on both models) held up. It would have cost money to rotate.
 
 **Next:** Monday 30 Nov, 9:40 pm SGT pre-market prep and 11:15 pm SGT main check, with the normal plan.
+
+## 2026-11-30 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**27 Nov recap:** SPY closed 728.86 (half-day). VIX closed **23.81**, down from the 35.89 peak on 20 Nov.
+
+**Pre-market:** SPY about **729.5** (+0.1%); the last pre-market print was 730.96. The news feed shows no market-moving headline. Nvidia's former CEO is scheduled to testify to the Senate Banking Committee on **3 Dec**.
+
+**Spread** (pre-market quotes, wide): 750C 6.42 / 7.04, 770C 1.53 / 1.90, mid ≈ **$5.02**. Sleeve ≈ **$32.7k** (−35%). 23 trading days to expiry.
+
+**Odds of SPY ≥ 770** (needs +5.6%): lognormal about 12–20% at volatilities of 16–22%.
+
+**Calendar this week**
+- 3 Dec: Senate hearing (Nvidia)
+- 4 Dec: jobs report (8:30 am US Eastern)
+- 10 Dec: CPI
+
+### Today's plan (for the 11:15 pm SGT check)
+1. Save a fresh quote snapshot and run `sim/rotation_check.py`; rotate only if ≥ 5 points better on BOTH models.
+2. **Rescue level:** the spread hits $3 at about SPY 706.
+3. **Take-profit:** the spread at $19.50 or more (SPY about 770). Not in play.
+4. **Dec-31 exit window:** close before the 31 Dec bell if SPY is between 750 and 770.
+5. No exit to cash.
