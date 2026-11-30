@@ -409,3 +409,24 @@ Rules for this account:
 
 ## 2026-11-26 — Pre-market prep: US market closed (Thanksgiving). No action. Next session 27 Nov (half-day, closes 1:00 pm US Eastern / 2:00 am SGT).
 ## 2026-11-26 — Main check: market closed (Thanksgiving). Position unchanged (60 × 750/770). No action.
+
+## 2026-11-30 — ⚠️ Missed check-ins on 27 Nov (session outage) — reconciliation
+
+**What happened:** the worker session was down on 27 Nov. Both 27 Nov check-ins (pre-market prep and main check) were queued but not processed until 30 Nov 00:25 UTC (Sunday evening, US time). **No analysis was done and no orders were placed on 27 Nov.** The 27 Nov plan and the rotation test for that day were skipped.
+
+**Reconciliation (Alpaca paper, read-only, Sunday 29 Nov 7:25 pm ET, market closed)**
+- Positions are intact: **long 60 × SPY261231C00750000, short 60 × SPY261231C00770000.** No open orders, and no orders since 20 Nov.
+- No rule was missed in a way that cost anything: the spread stayed between $3 and $19.50 on every session day.
+- **Price path since the 25 Nov check:**
+  - 25 Nov: SPY closed **716.70**. It reversed from an intraday low of 695.45, and the 700.9 I logged at 10:16 am US Eastern turned out to be near the low.
+  - 26 Nov: closed (Thanksgiving).
+  - 27 Nov (half-day): SPY closed **728.32**, +1.6%, range 719.61–729.15.
+- Last spread quotes (27 Nov, 1:15 pm ET): 750C 6.66 / 6.70, 770C 1.72 / 1.80, mid ≈ **$4.92**.
+- Sleeve ≈ **$32.1k** at mid (−36%). That's up from $16.1k on 25 Nov.
+- 23 trading days to expiry.
+
+**Odds of SPY ≥ 770 by 31 Dec** (needs +5.7%): lognormal 12.5% / 16.6% / 20.1% at volatilities of 16% / 19% / 22%; bootstrap 15.8%.
+
+**Lesson:** the 25 Nov rescue review ran on an intraday low and a Thursday-Friday rebound followed. The rule (rotate only with a clear edge on both models) held up. It would have cost money to rotate.
+
+**Next:** Monday 30 Nov, 9:40 pm SGT pre-market prep and 11:15 pm SGT main check, with the normal plan.
