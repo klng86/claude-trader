@@ -452,3 +452,21 @@ Rules for this account:
 3. **Take-profit:** the spread at $19.50 or more (SPY about 770). Not in play.
 4. **Dec-31 exit window:** close before the 31 Dec bell if SPY is between 750 and 770.
 5. No exit to cash.
+
+## 2026-11-30 — Main check (11:15 pm SGT / 10:15 am US Eastern)
+
+**Snapshot (live quotes, 15:15 UTC)**
+- SPY **730.0**; opened 731.75, high 733.42, previous close 728.86.
+- 750C bid 6.32 / ask 6.49; 770C bid 1.53 / ask 1.63.
+- Spread mid ≈ **$4.87**; exit at the natural price **$4.69**.
+- Sleeve ≈ **$30.7k** at the natural price, **−39%**.
+- 23 trading days to expiry.
+
+**Rotation test** (`data/quotes/2026-11-30_1515Z.json`)
+- Fair ceiling: 25.6%.
+- **Hold:** bootstrap 17.2%, lognormal-18% 16.3%, lognormal-21% 20.0%.
+- **Best alternative, 760/765 × 236 at $1.21:** bootstrap 21.5%, lognormal-18% 19.5%. That's **+4.3 / +3.2 points**, below the 5-point bar. It would also need 236 contracts in a narrow spread.
+
+**Decision: HOLD.** No rule triggered.
+
+**Next:** Nvidia's former CEO testifies on 3 Dec; jobs report on 4 Dec.
