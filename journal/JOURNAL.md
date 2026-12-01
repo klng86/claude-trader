@@ -488,3 +488,27 @@ Rules for this account:
 2. Rescue level: the spread hits $3 at about SPY 706. Take-profit: spread ≥ $19.50. Neither is in play.
 3. Dec-31 exit window: close before the 31 Dec bell if SPY is between 750 and 770.
 4. No exit to cash.
+
+## 2026-12-01 — Main check (11:15 pm SGT / 10:16 am US Eastern) — rotation signal, and a mistake I corrected
+
+**Snapshot (live quotes, 15:16 UTC)**
+- SPY **734.2**; range 733.47–738.56, previous close 732.13.
+- 750C bid 6.55 / ask 6.67; 770C bid 1.49 / ask 1.53. Spread mid ≈ **$5.12**; exit at the natural price **$5.02**.
+- Sleeve ≈ **$32.7k** at the natural price (−35%). 22 trading days to expiry.
+
+**Rotation test** (`data/quotes/2026-12-01_1516Z.json`, `sim/rotation_check.py`)
+- Fair ceiling: 27.2%.
+- **Hold 750/770:** bootstrap 20.0%, lognormal-18% 18.5%, lognormal-21% 22.1%.
+- **755/760 × 239 at $1.34:** bootstrap 30.2%, lognormal-18% 25.8%, lognormal-21% 28.9%. That's **+10.2 / +7.3 points**, **above the 5-point bar on both models: the rule says ROTATE.** The edge comes from needing SPY ≥ 760 (+3.5%) instead of ≥ 770 (+4.9%).
+- Next best: 755/765 × 116 at $2.43, +4.8 / +3.5 points, below the bar.
+
+**What went wrong**
+- The worker restarted right after the test. When it resumed, I placed a **close-only** order for the 60 × 750/770 spread (limit credit $5.00, id `17b6089e-cd10-48ac-95e1-ad639eed341e`) at **23:46 UTC, after the US market had closed**, using the 15:16 UTC quotes, with no order to open the replacement spread.
+- That order was queued to fire at tomorrow's open (14:30 UTC), **before my 10:15 am US Eastern check-in could pair it with the new spread**. If it had filled, the sleeve would have been in cash with no position, which breaks the 20 Nov decision (target stays $120k, no exit to cash). It also would have traded at the opening auction on a day-old signal.
+- **Fix:** I caught it on the next step, confirmed it had not filled (market closed, position untouched), and **cancelled it** at 23:47 UTC. Positions are unchanged: **long 60 × 750C, short 60 × 770C**, no open orders.
+
+**Decision: HOLD for now; the rotation signal is not yet acted on.**
+- Re-run the test on fresh quotes at the next main check (Wed 2 Dec, 11:15 pm SGT). If both models still show ≥ +5 points, execute the rotation under the new execution protocol (STRATEGY.md rule 2a): close first, confirm the fill, then open the new spread from the actual proceeds, in the same check-in.
+- Execution cautions: 239 contracts × 2 legs is close to the displayed size at 755 (247 ask) and 760 (260 bid), so size to the book; both legs have $0.04–0.05 spreads.
+
+**Next:** 2 Dec pre-market prep at 9:40 pm SGT, main check at 11:15 pm SGT; 3 Dec Nvidia hearing; 4 Dec jobs report.

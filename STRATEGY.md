@@ -46,6 +46,11 @@ The strategy can use several trades; it does not have to be one bet. We still **
 Each daily check-in can add, replace or rotate trades under these rules:
 1. **Take profit early:** if the position is worth ≥ $117k (spread ≥ $19.50), close it. The target is reached.
 2. **Rotation test (added 18 Nov):** every check-in runs `sim/rotation_check.py`. It rotates only if the best alternative improves the hit probability by **at least 5 percentage points on BOTH models** (bootstrap and lognormal), after exit costs, so it doesn't churn on quote noise.
+2a. **Rotation execution protocol (added 1 Dec):** a rotation is only executed during market hours, in a single check-in, on quotes from that same check-in.
+   - Run `sim/rotation_check.py` on a fresh snapshot first. Place the closing order, confirm it filled, then immediately open the new spread sized from the actual proceeds, and confirm that fill too.
+   - **Never leave a closing order working without its replacement.** Never place a rotation order when the market is closed or after a restart on old quotes: re-run the test first.
+   - If the closing leg fills but the new spread cannot be filled near the quoted prices, keep working it that session. The sleeve is not left in cash, per the 20 Nov decision.
+   - Size against displayed quote depth; if the new spread would need more contracts than the book shows, scale down and say so.
 3. **Rescue rotation:** suppose the spread is worth less than $3 (roughly SPY below 725) and at least 8 trading days remain. Then compare the odds of a fresh structure for the remaining value against the odds of holding. Rotate the whole remaining value only if the new structure has a meaningfully higher modelled chance of reaching $120k. One example would be a cheaper near-the-money spread after implied volatility has jumped.
 4. **Opportunistic add:** if the sleeve holds spare cash (from a partial exit or a cheaper fill), it can go into further defined-risk spreads, as long as the combined payoff still targets about $120k.
 5. **No undefined risk:** no naked short options and no margin beyond the $50k sleeve.
