@@ -470,3 +470,21 @@ Rules for this account:
 **Decision: HOLD.** No rule triggered.
 
 **Next:** Nvidia's former CEO testifies on 3 Dec; jobs report on 4 Dec.
+
+## 2026-12-01 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**30 Nov recap:** SPY closed **732.13** (+0.4%, range 728.95–735.73). VIX closed **21.96**, the lowest since the early-November spike.
+
+**Pre-market:** SPY about **735.4** (+0.4%). The news feed shows Nvidia product announcements (US manufacturing expansion, a SpaceX partnership) and no macro headline.
+
+**Spread** (pre-market quotes): 750C 6.94 / 7.35, 770C 1.80 / 1.90, mid ≈ **$5.30**. Sleeve ≈ **$34.3k** (−31%). 22 trading days to expiry.
+
+**Odds of SPY ≥ 770** (needs +4.7%): lognormal about 13–23% at volatilities of 15–21%.
+
+**Calendar:** 3 Dec Nvidia Senate hearing; 4 Dec jobs report (8:30 am US Eastern); 10 Dec CPI.
+
+### Today's plan (for the 11:15 pm SGT check)
+1. Save a fresh quote snapshot and run `sim/rotation_check.py`; rotate only if ≥ 5 points better on BOTH models.
+2. Rescue level: the spread hits $3 at about SPY 706. Take-profit: spread ≥ $19.50. Neither is in play.
+3. Dec-31 exit window: close before the 31 Dec bell if SPY is between 750 and 770.
+4. No exit to cash.
