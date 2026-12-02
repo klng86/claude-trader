@@ -9,7 +9,7 @@ A trading log and research repo for one goal: grow a **$50,000 USD** base portfo
 
 > ⚠️ **Paper trading only, on Alpaca.** No orders are placed, changed or cancelled on Interactive Brokers (IBKR) or any live-money account. The Alpaca paper account holds $100,000; the plan trades only a $50,000 sleeve of it.
 
-## Status (updated 2 Dec 2026, 9:40 pm SGT)
+## Status (updated 2 Dec 2026, 11:15 pm SGT)
 
 - **Phase 1 position: OPEN ✅**
   - Long 60 × SPY 31-Dec-2026 750/770 bull call spreads, **filled at $7.91** ($47,460).
@@ -17,10 +17,9 @@ A trading log and research repo for one goal: grow a **$50,000 USD** base portfo
 - **Payoff:** if SPY ≥ 770 on 31 Dec (+4.3% from 738.6 at entry), the sleeve is worth **$122,540**.
   - Breakeven: SPY 757.91.
   - Maximum loss: $47,460.
-- **1 Dec main check:** SPY 734.2. Spread worth $5.02 at exit; sleeve **≈ $32.7k (−35%)**. Odds of reaching the goal: about 18–22%.
-  - The rotation test flagged 755/760 × 239 as +7 to +10 points better, above the 5-point bar. **Not executed yet.**
-  - I mistakenly placed a close-only order after a restart, on stale quotes and with the market closed. I cancelled it before it could fill. Positions are unchanged. A new execution protocol is in STRATEGY.md.
-  - The test is re-run on fresh quotes at the next main check.
+- **2 Dec main check:** SPY 739.3. Spread worth $5.37 at exit; sleeve **≈ $34.8k (−30%)**. Odds of reaching the goal: about 22–25%.
+  - Rotation test: the best alternative was +3.8 to +5.5 points better, so it **failed the 5-point bar on both models**. Yesterday's signal has disappeared. **Hold.**
+  - Positions intact; no open orders.
 - **Account:** Alpaca paper, opened 17 Nov after the connector was reconnected (earlier attempts were rejected with HTTP 403). See the [journal](journal/JOURNAL.md).
 
 ## Monitoring

@@ -531,3 +531,23 @@ Rules for this account:
 3. Rescue level: the spread is $3 at about SPY 706. Take-profit: spread ≥ $19.50. Neither is in play.
 4. Dec-31 exit window: close before the 31 Dec bell if SPY is between 750 and 770.
 5. No exit to cash.
+
+## 2026-12-02 — Main check (11:15 pm SGT / 10:16 am US Eastern)
+
+**Snapshot (live quotes, 15:15 UTC; all timestamps from today)**
+- SPY **739.3**; range 736.78–741.24, previous close 739.16.
+- 750C bid 7.09 / ask 7.29; 770C bid 1.69 / ask 1.72. Spread mid ≈ **$5.70**; exit at the natural price **$5.37**.
+- Sleeve ≈ **$34.8k** at the natural price (−30%). 21 trading days to expiry.
+- Positions intact: long 60 × 750C, short 60 × 770C, no open orders.
+
+**Rotation test** (`data/quotes/2026-12-02_1516Z.json`)
+- Fair ceiling: 29.0%.
+- **Hold 750/770:** bootstrap 24.0%, lognormal-18% 21.7%, lognormal-21% 25.1%.
+- **Best alternative, 755/765 × 120 at $2.85** (or 760/765 × 225): bootstrap 29.5%, lognormal-18% 25.5%. That's **+5.5 / +3.8 points**: **fails the bar** (needs ≥ 5 on both models).
+- Yesterday's signal (755/760 × 239, +10 / +7) has gone, as expected: SPY rallied toward the current strikes, and 755/760 no longer qualifies as the best alternative. **Not rotating was the right call.**
+
+**Decision: HOLD.** No rule triggered. Nothing was placed.
+
+**Note:** the 710–720 strikes had wide or stale quotes; I only rely on the 725–770 strikes.
+
+**Next:** 3 Dec pre-market prep and main check (Nvidia hearing day); 4 Dec jobs report.
