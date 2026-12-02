@@ -512,3 +512,22 @@ Rules for this account:
 - Execution cautions: 239 contracts × 2 legs is close to the displayed size at 755 (247 ask) and 760 (260 bid), so size to the book; both legs have $0.04–0.05 spreads.
 
 **Next:** 2 Dec pre-market prep at 9:40 pm SGT, main check at 11:15 pm SGT; 3 Dec Nvidia hearing; 4 Dec jobs report.
+
+## 2026-12-02 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**1 Dec recap:** SPY closed **739.16** (+1.0%, range 733.47–740.22). VIX closed **19.26**, the lowest since early November.
+
+**Pre-market:** SPY about **740.7** (+0.2%). News: US Department of Justice subpoenas of Nvidia officials in a chip-smuggling probe (newswire, unverified); it has not hit the broad market so far.
+
+**Spread** (pre-market quotes, wide): 750C 8.03 / 8.47, 770C 1.95 / 2.17, mid ≈ **$6.18**. Sleeve ≈ **$39.6k** (−21%). 21 trading days to expiry. Positions confirmed intact: long 60 × 750C, short 60 × 770C, no open orders.
+
+**Odds of SPY ≥ 770** (needs +4.0%): lognormal about 12–25% at volatilities of 14–20%.
+
+**Calendar:** 3 Dec Nvidia Senate hearing (the DOJ news adds risk); 4 Dec jobs report; 10 Dec CPI.
+
+### Today's plan (for the 11:15 pm SGT check)
+1. Save a fresh quote snapshot and run `sim/rotation_check.py` on quotes taken in the check-in itself.
+2. **Rotation decision:** yesterday's signal (755/760 × 239) is not binding. With SPY higher, today's edge may be smaller. If ≥ +5 points on BOTH models, execute under rule 2a: close, confirm the fill, then open from the actual proceeds, same check-in, market hours only. Otherwise hold.
+3. Rescue level: the spread is $3 at about SPY 706. Take-profit: spread ≥ $19.50. Neither is in play.
+4. Dec-31 exit window: close before the 31 Dec bell if SPY is between 750 and 770.
+5. No exit to cash.
