@@ -567,3 +567,20 @@ Rules for this account:
 2. **Rescue level:** the spread is $3 at about SPY 706. Not in play unless the market falls sharply.
 3. Take-profit (spread ≥ $19.50) and the Dec-31 exit window are not in play.
 4. No exit to cash.
+
+## 2026-12-03 — Main check (11:15 pm SGT / 10:16 am US Eastern)
+
+**Snapshot (live quotes, 15:16 UTC; all timestamps from today)**
+- SPY **735.5**; range 733.00–736.34, previous close 738.85. The pre-market dip to 732 partly reversed.
+- 750C bid 5.81 / ask 5.92; 770C bid 1.22 / ask 1.30. Spread mid ≈ **$4.60**; exit at the natural price **$4.51**.
+- Sleeve ≈ **$29.6k** at the natural price (−41%). 20 trading days to expiry.
+- Positions intact: long 60 × 750C, short 60 × 770C, no open orders.
+
+**Rotation test** (`data/quotes/2026-12-03_1516Z.json`)
+- Fair ceiling: 24.7%.
+- **Hold 750/770:** bootstrap 18.8%, lognormal-18% 18.3%, lognormal-21% 21.9%.
+- **Best alternative, 755/765 × 120 at $2.44:** bootstrap 23.9%, lognormal-18% 21.9%. That's **+5.1 / +3.6 points**: **fails the bar** (needs ≥ 5 on both).
+
+**Decision: HOLD.** No rule triggered, nothing placed.
+
+**Next:** 4 Dec jobs report (8:30 am US Eastern), captured by the 9:40 pm SGT pre-market prep; 10 Dec CPI.
