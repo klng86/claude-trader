@@ -603,3 +603,21 @@ Rules for this account:
 3. **Weekend gap risk:** the check-in is Friday, 10:15 am ET. No action is needed on that account; the position is defined-risk.
 4. Dec-31 exit window: close before the 31 Dec bell if SPY is between 750 and 770.
 5. No exit to cash.
+
+## 2026-12-04 — Main check (11:15 pm SGT / 10:15 am US Eastern)
+
+**Snapshot (live quotes, 15:15 UTC; all timestamps from today)**
+- SPY **730.0**, **−1.2%** on the day (range 728.94–736.15, previous close 739.03). The jobs report's effect has built through the morning; I still can't read the numbers (database not updated).
+- 750C bid 4.07 / ask 4.09; 770C bid 0.69 / ask 0.72. Spread mid ≈ **$3.38**; exit at the natural price **$3.35**.
+- Sleeve ≈ **$22.6k** at the natural price (−55%). 19 trading days to expiry.
+- The $3 rescue level (spread value) is close but not breached: the spread is $3.35–3.38.
+- Positions intact: long 60 × 750C, short 60 × 770C, no open orders.
+
+**Rotation test** (`data/quotes/2026-12-04_1516Z.json`)
+- Fair ceiling: 18.9%.
+- **Hold 750/770:** bootstrap 12.9%, lognormal-18% 14.0%, lognormal-21% 17.7%.
+- **Best alternative, 755/765 × 117 at $1.66:** bootstrap 17.2%, lognormal-18% 17.2%. That's **+4.3 / +3.2 points**: **fails the bar.**
+
+**Decision: HOLD.** No rule triggered; nothing placed.
+
+**Watch:** a spread under $3 (roughly SPY below 727) starts the rescue review, though the same ≥ 5-point rule applies to any switch. Weekend risk is limited to the position's defined risk. Next sessions: Mon 7 Dec; CPI on 10 Dec.
