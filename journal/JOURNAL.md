@@ -584,3 +584,22 @@ Rules for this account:
 **Decision: HOLD.** No rule triggered, nothing placed.
 
 **Next:** 4 Dec jobs report (8:30 am US Eastern), captured by the 9:40 pm SGT pre-market prep; 10 Dec CPI.
+
+## 2026-12-04 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern) — jobs report day
+
+**3 Dec recap:** SPY closed **739.03** (range 733.00–740.70), recovering the whole of the pre-market Nvidia dip. VIX closed 2 Dec at 18.38.
+
+**Pre-market:** SPY about **736.4**, **−0.4%**, quoted after the 8:30 am US Eastern jobs release. **I could not read the November payrolls numbers:** the economic database's latest employment prints are still October (payrolls +165k, unemployment 4.1%), so I don't know whether the report beat or missed. The −0.4% move is the only read-through. The news feed has no headlines.
+
+**Spread** (pre-market quotes, wide): 750C 5.31 / 5.70, 770C 0.91 / 1.19, mid ≈ **$4.46**. Sleeve ≈ **$29.3k** (−41%). Position marks: 750C 5.40, 770C 1.17. 19 trading days to expiry. Positions intact, no open orders.
+
+**Odds of SPY ≥ 770** (needs +4.6%): lognormal about 11–24% at volatilities of 14–20%.
+
+**Calendar:** 10 Dec CPI (the next big print), mid-December FOMC, 25 Dec market closed, 31 Dec expiry.
+
+### Today's plan (for the 11:15 pm SGT check)
+1. Save a fresh quote snapshot and run `sim/rotation_check.py`; rotate only if ≥ +5 points on BOTH models, under the execution protocol (STRATEGY.md rule 2a).
+2. Rescue level: the spread is $3 at about SPY 706. Not in play. Take-profit: spread ≥ $19.50. Not in play.
+3. **Weekend gap risk:** the check-in is Friday, 10:15 am ET. No action is needed on that account; the position is defined-risk.
+4. Dec-31 exit window: close before the 31 Dec bell if SPY is between 750 and 770.
+5. No exit to cash.
