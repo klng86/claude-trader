@@ -639,3 +639,24 @@ Rules for this account:
 2. Switch only if ≥ +5 points on BOTH models, under the execution protocol (STRATEGY.md rule 2a): close, confirm the fill, then open, same check-in, market hours only.
 3. If SPY recovers and the spread is back above $3, run the standard rotation test instead. Same bar.
 4. No exit to cash (20 Nov decision). Take-profit and the Dec-31 exit window are not in play.
+
+## 2026-12-07 — Main check (11:15 pm SGT / 10:16 am US Eastern) — rescue review
+
+**Snapshot (live quotes, 15:15 UTC; all timestamps from today)**
+- SPY **722.8**, −0.7% on the day (range 722.19–725.62, previous close 728.16).
+- 750C bid 2.74 / ask 2.78; 770C bid 0.48 / ask 0.50. Spread mid ≈ **$2.26**; exit at the natural price **$2.24**.
+- Sleeve ≈ **$16.0k** at the natural price (−68%). 18 trading days to expiry.
+- **Rescue rule triggered:** the spread is under $3 with more than 8 trading days left.
+- Positions intact: long 60 × 750C, short 60 × 770C, no open orders.
+
+**Rescue review** (`data/quotes/2026-12-07_1516Z.json`, strikes 700–770)
+- Fair ceiling: 13.3%.
+- **Hold:** bootstrap 7.4%, lognormal-18% 9.4%, lognormal-21% 13.0%.
+- **Best alternative, 755/765 × 117 at $1.10:** bootstrap 10.2%, lognormal-18% 11.9%. That's **+2.8 / +2.5 points**: **fails the bar.**
+- Lower strikes can't turn about $16k into $120k with the cash available.
+
+**Decision: HOLD 60 × 750/770.** The position is a roughly 50× payoff bet on SPY ≥ 770 by 31 Dec. Rotating pays two bid-ask spreads for about 2–3 points of model edge. No exit to cash (20 Nov decision). Nothing placed.
+
+**Honest status:** Phase 1 needs a +6.5% rally in 18 sessions: about 7–13% by my models. Phase 2's NZD 5M target is now far out of reach from this base; see STRATEGY.md's Phase 2 section for the plan if Phase 1 ends short.
+
+**Next:** 8 Dec check-ins; 10 Dec CPI.
