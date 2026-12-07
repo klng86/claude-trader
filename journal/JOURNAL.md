@@ -621,3 +621,21 @@ Rules for this account:
 **Decision: HOLD.** No rule triggered; nothing placed.
 
 **Watch:** a spread under $3 (roughly SPY below 727) starts the rescue review, though the same ≥ 5-point rule applies to any switch. Weekend risk is limited to the position's defined risk. Next sessions: Mon 7 Dec; CPI on 10 Dec.
+
+## 2026-12-07 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern) — ⚠️ RESCUE LEVEL BREACHED
+
+**4 Dec recap:** SPY closed **728.16** (range 725.71–736.15), −1.5% on the day after the jobs report. VIX closed **21.67** (high 22.42), up from 18.46.
+
+**Pre-market:** SPY about **725.0**, **−0.4%**. The news feed has no headlines.
+
+**Spread** (pre-market quotes, wide): 750C 2.93 / 3.17, 770C 0.48 / 0.62, mid ≈ **$2.50**, **below the $3 rescue level**. Position marks (750C 2.90, 770C 0.60) give $2.30. Sleeve ≈ **$16–17.5k** (−65% to −68%). 18 trading days to expiry. Positions intact, no open orders.
+
+**Odds of SPY ≥ 770** (needs +6.2%): lognormal about 6–15% at volatilities of 14–20%. Ceiling at this sleeve value is about 17.5k ÷ 120k ≈ 14.6%.
+
+**Calendar this week:** 10 Dec CPI (8:30 am US Eastern); the Fed meets mid-month.
+
+### Today's plan (for the 11:15 pm SGT check)
+1. Confirm quotes are fresh (after 9:30 am US Eastern), save a snapshot, and run the **rescue review** with `sim/rotation_check.py` over strikes 700–770.
+2. Switch only if ≥ +5 points on BOTH models, under the execution protocol (STRATEGY.md rule 2a): close, confirm the fill, then open, same check-in, market hours only.
+3. If SPY recovers and the spread is back above $3, run the standard rotation test instead. Same bar.
+4. No exit to cash (20 Nov decision). Take-profit and the Dec-31 exit window are not in play.
