@@ -8,7 +8,7 @@
 
 ## Mandate (from the user)
 - **Targets:** $120k USD by 31 Dec 2026, then NZD 5M by 31 Dec 2031. Convert at the USD/NZD rate on that day.
-- **Analysis and adjustments:** Claude may run any analysis needed and adjust the strategy as conditions change, without asking first, as long as the hard rules above hold.
+- **Decision authority (8 Dec 2026):** all trading decisions and assessments are Claude's alone: what to hold, when to switch, how to size, when to exit, and how to change the rules. Do not ask the user to approve strategy or trading calls. Decide, act within the hard rules, then report what was done and why. Ask only if a decision would break a hard rule.
 - **Record keeping:** every analysis, decision, order, fill and strategy change goes in `journal/JOURNAL.md`, newest entry at the bottom. Any change to the plan or risk rules also updates `STRATEGY.md`. The Status section of `README.md` stays current.
 - **Git:** commit and push after each update, to branch `claude/happy-hopper-8qjp0n`.
 
@@ -24,4 +24,6 @@
 2. Update the market snapshot: SPY, VIX, the spread's value, days to expiry.
 3. Re-check the odds of reaching the target with the latest prices. Use `sim/goal_odds.py`, or a quick analysis for the current position.
 4. Apply the risk rules in `STRATEGY.md`. Act only when a rule triggers or the analysis clearly justifies a change, and log the reason.
-5. Journal, update the README status, commit, push. Tell the user if anything material happened.
+5. Append the day's stay-or-switch result to `data/decisions.csv` (date, snapshot, best alternative, quantity, debit, signal, action).
+6. **Fridays (or the last check-in of the week):** run `python3 sim/decision_scorecard.py <latest snapshot>` to grade every past decision against today's prices. Journal the result. If holds keep losing to switches by more than trading costs, recalibrate the 5-point rule in `STRATEGY.md`.
+7. Journal, update the README status, commit, push. Tell the user if anything material happened.

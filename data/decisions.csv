@@ -1,0 +1,11 @@
+date,snapshot,alt_long,alt_short,alt_qty,alt_debit,signal,action
+2026-11-20,data/quotes/2026-11-20_1515Z.json,755,765,117,1.78,no,hold
+2026-11-23,data/quotes/2026-11-23_1515Z.json,760,765,237,1.27,no,hold
+2026-11-24,data/quotes/2026-11-24_1515Z.json,755,765,119,2.18,no,hold
+2026-11-25,data/quotes/2026-11-25_1516Z.json,750,765,80,1.99,no,hold
+2026-11-30,data/quotes/2026-11-30_1515Z.json,760,765,236,1.21,no,hold
+2026-12-01,data/quotes/2026-12-01_1516Z.json,755,760,239,1.34,yes,hold (signal not executed)
+2026-12-02,data/quotes/2026-12-02_1516Z.json,755,765,120,2.85,no,hold
+2026-12-03,data/quotes/2026-12-03_1516Z.json,755,765,120,2.44,no,hold
+2026-12-04,data/quotes/2026-12-04_1516Z.json,755,765,117,1.66,no,hold
+2026-12-07,data/quotes/2026-12-07_1516Z.json,755,765,117,1.10,no,hold

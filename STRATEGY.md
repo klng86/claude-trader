@@ -51,6 +51,7 @@ Each daily check-in can add, replace or rotate trades under these rules:
    - **Never leave a closing order working without its replacement.** Never place a rotation order when the market is closed or after a restart on old quotes: re-run the test first.
    - If the closing leg fills but the new spread cannot be filled near the quoted prices, keep working it that session. The sleeve is not left in cash, per the 20 Nov decision.
    - Size against displayed quote depth; if the new spread would need more contracts than the book shows, scale down and say so.
+2b. **Self-assessment (added 8 Dec):** every stay-or-switch decision is logged in `data/decisions.csv`. Each week `sim/decision_scorecard.py` grades them in hindsight; the 5-point threshold is recalibrated if it proves too strict or too loose.
 3. **Rescue rotation:** suppose the spread is worth less than $3 (roughly SPY below 725) and at least 8 trading days remain. Then compare the odds of a fresh structure for the remaining value against the odds of holding. Rotate the whole remaining value only if the new structure has a meaningfully higher modelled chance of reaching $120k. One example would be a cheaper near-the-money spread after implied volatility has jumped.
 4. **Opportunistic add:** if the sleeve holds spare cash (from a partial exit or a cheaper fill), it can go into further defined-risk spreads, as long as the combined payoff still targets about $120k.
 5. **No undefined risk:** no naked short options and no margin beyond the $50k sleeve.

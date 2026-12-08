@@ -660,3 +660,32 @@ Rules for this account:
 **Honest status:** Phase 1 needs a +6.5% rally in 18 sessions: about 7–13% by my models. Phase 2's NZD 5M target is now far out of reach from this base; see STRATEGY.md's Phase 2 section for the plan if Phase 1 ends short.
 
 **Next:** 8 Dec check-ins; 10 Dec CPI.
+
+## 2026-12-08 — Full decision authority; retrospective scorecard added
+
+**User:** decision-making and assessment are to be made entirely by Claude. Recorded in `CLAUDE.md`: no more asking for approval on strategy or trading calls; I decide, act within the hard rules (Alpaca paper only, never IBKR, $50k sleeve), and report.
+
+**New self-assessment tooling**
+- `data/decisions.csv` logs each stay-or-switch decision since 20 Nov (backfilled): the best alternative, its size and debit, whether the 5-point rule fired, and what I did.
+- `sim/decision_scorecard.py` grades each one in hindsight. It prices the path taken against the alternative (exit at the natural price, buy the alternative at the natural price) using today's quotes. It runs every Friday.
+
+**First scorecard** (against the 7 Dec 15:16 UTC snapshot, SPY 722.8; hold = $16,160)
+
+| Date | Alternative | Signal | Alternative's value now | vs hold |
+|---|---|---|---|---|
+| 20 Nov | 755/765 × 117 | no | $15,474 | −$685 |
+| 23 Nov | 760/765 × 237 | no | $10,488 | −$5,672 |
+| 24 Nov | 755/765 × 119 | no | $14,291 | −$1,869 |
+| 25 Nov | 750/765 × 80 | no | $16,220 | +$60 |
+| 30 Nov | 760/765 × 236 | no | $10,974 | −$5,186 |
+| 1 Dec | 755/760 × 239 | **yes** | $17,125 | **+$965** |
+| 2 Dec | 755/765 × 120 | no | $13,340 | −$2,820 |
+| 3 Dec | 755/765 × 120 | no | $13,100 | −$3,060 |
+| 4 Dec | 755/765 × 117 | no | $15,678 | −$481 |
+| 7 Dec | 755/765 × 117 | no | $15,570 | −$590 |
+
+**Reading:**
+- 8 of 9 "no signal" holds were right or a wash (25 Nov: +$60).
+- The one day the rule fired (1 Dec), switching would have been about **$965 better** today. My execution mistake that night meant it wasn't done. The rule called it right; the execution protocol (rule 2a) now covers that gap.
+- **Conclusion:** the 5-point threshold is filtering noise as intended. No recalibration.
+- Caveat: hindsight on one price path through 7 Dec; re-scored weekly.
