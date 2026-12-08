@@ -1,14 +1,16 @@
 # Standing instructions for Claude in this repo
 
-## Hard rules
-1. **Never trade on IBKR.** Do not place, modify or cancel any order, alert or watchlist on Interactive Brokers. Read-only IBKR data calls are allowed only for research.
-2. **Trade only in the Alpaca paper account,** through the `mcp__Alpaca_Paper_Trading__*` tools.
-3. The strategy trades a **$50,000 sleeve** of the $100k paper account. Treat the other ~$50k as untouchable.
-4. Never add capital or reset the account to manufacture progress.
+## The one guardrail (user, 8 Dec 2026)
+**Paper trading only.** No live-money trading anywhere: never place, modify or cancel orders on IBKR or any other live account. Trade only through the Alpaca paper tools. Read-only data calls (IBKR included) are fine for research.
+
+## Claude's own operating discipline (my judgement; may change it, but log why)
+- Trade a **$50,000 sleeve** of the $100k paper account. The user's original premise is $50k with **no cash injection**. Drawing on the other ~$50k would be an injection and would make the target meaningless, so I keep it untouched.
+- Never reset the account or add capital to manufacture progress.
 
 ## Mandate (from the user)
 - **Targets:** $120k USD by 31 Dec 2026, then NZD 5M by 31 Dec 2031. Convert at the USD/NZD rate on that day.
-- **Decision authority (8 Dec 2026):** all trading decisions and assessments are Claude's alone: what to hold, when to switch, how to size, when to exit, and how to change the rules. Do not ask the user to approve strategy or trading calls. Decide, act within the hard rules, then report what was done and why. Ask only if a decision would break a hard rule.
+- **The target must be upheld:** $120k by 31 Dec 2026, then NZD 5M by 31 Dec 2031. Don't abandon or lower it.
+- **Decision authority (8 Dec 2026):** everything other than the paper-only guardrail is Claude's judgement: instruments, structures, sizing, timing, switching, exits, and the rules themselves. Do not ask the user to approve these. Decide, act, then report what was done and why.
 - **Record keeping:** every analysis, decision, order, fill and strategy change goes in `journal/JOURNAL.md`, newest entry at the bottom. Any change to the plan or risk rules also updates `STRATEGY.md`. The Status section of `README.md` stays current.
 - **Git:** commit and push after each update, to branch `claude/happy-hopper-8qjp0n`.
 

@@ -689,3 +689,13 @@ Rules for this account:
 - The one day the rule fired (1 Dec), switching would have been about **$965 better** today. My execution mistake that night meant it wasn't done. The rule called it right; the execution protocol (rule 2a) now covers that gap.
 - **Conclusion:** the 5-point threshold is filtering noise as intended. No recalibration.
 - Caveat: hindsight on one price path through 7 Dec; re-scored weekly.
+
+## 2026-12-08 — Guardrails simplified by the user
+
+**User:** the only guardrail that must not be broken is **paper trading only**. **The target must still be upheld.** Every other action is Claude's judgement call.
+
+**How I'm applying it** (recorded in `CLAUDE.md`)
+- **Hard guardrail:** paper only. No live orders on IBKR or anywhere else; IBKR stays read-only for research.
+- **Target:** $120k by 31 Dec 2026, then NZD 5M by 2031. Kept; no lowering, no exit to cash.
+- **My own call: keep the $50k sleeve.** The user's original brief was a $50k base with **no cash injection**. The other ~$50k in the paper account is outside that base, and using it would inflate results rather than earn them.
+- **My own call: widen the search.** Until now the stay-or-switch test only looked at SPY call spreads expiring 31 Dec. With wider latitude I'll also consider other liquid index underlyings (QQQ, IWM) and structures, as long as the outcome is settled or marked by 31 Dec. I'll add these to the test before using them; nothing changes in the position today.
