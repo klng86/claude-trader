@@ -699,3 +699,24 @@ Rules for this account:
 - **Target:** $120k by 31 Dec 2026, then NZD 5M by 2031. Kept; no lowering, no exit to cash.
 - **My own call: keep the $50k sleeve.** The user's original brief was a $50k base with **no cash injection**. The other ~$50k in the paper account is outside that base, and using it would inflate results rather than earn them.
 - **My own call: widen the search.** Until now the stay-or-switch test only looked at SPY call spreads expiring 31 Dec. With wider latitude I'll also consider other liquid index underlyings (QQQ, IWM) and structures, as long as the outcome is settled or marked by 31 Dec. I'll add these to the test before using them; nothing changes in the position today.
+
+## 2026-12-08 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**7 Dec recap:** SPY closed **721.09** (low 718.94). QQQ closed 644.13 (−1.6%); IWM 271.45 (−1.6%). VIX closed **23.26** (high 24.71).
+
+**Pre-market:** SPY about **723.1** (+0.3%). The news feed has no headlines.
+
+**Spread** (pre-market quotes, wide): 750C 2.43 / 2.72, 770C 0.41 / 0.51, mid ≈ **$2.12**. Sleeve ≈ **$15.2k** (−70%). 17 trading days to expiry. Positions intact, no open orders.
+
+**Odds of SPY ≥ 770** (needs +6.5%): about 6–13%.
+
+**New tooling (my call, under the wider mandate):**
+- `sim/rotation_check.py` now takes extra quote snapshots for **QQQ** and **IWM** and scores their Dec-31 call spreads with each fund's own price history (`data/qqq_daily.csv`, `data/iwm_daily.csv`, Sep 2021 – 7 Dec 2026).
+- I re-ran the 7 Dec SPY snapshot through the new version and got the same numbers as before.
+- Realised one-year volatility: SPY 13.7%, IWM 18.9%, QQQ 23.7%. See STRATEGY.md 2c for the bias this creates.
+
+### Today's plan (for the 11:15 pm SGT check)
+1. Save fresh SPY, **QQQ and IWM** Dec-31 call snapshots: QQQ strikes about 640–700, IWM about 270–300, both at $5 spacing. Confirm the Dec-31 contracts exist and quotes are live.
+2. Run `sim/rotation_check.py` with all three snapshots (the spread is under $3, so this is a rescue review).
+3. Switch only if ≥ +5 points on BOTH models; execute per rule 2a (close the SPY spread, confirm the fill, open the new spread, same check-in). Otherwise hold.
+4. No exit to cash. Next: CPI on 10 Dec.

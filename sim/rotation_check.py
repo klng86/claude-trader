@@ -1,49 +1,68 @@
 """Rotation check: hold the current call spread vs exit (at natural) and re-deploy into
-the best Dec-31 SPY call spread sized so a win lands at >= $120k.
+the best Dec-31 call spread, on the same or another underlying, sized so a win lands at >= $120k.
 
-Usage: python3 sim/rotation_check.py data/quotes/<snapshot>.json
-Snapshot JSON: {"spot", "days", "cur": {long, short, qty, cash}, "q": {strike: [bid, ask]}}
-Only liquid $5 strikes; fills assumed at the natural price (buy at ask, sell at bid).
-Two models: block bootstrap of SPY 2021-26 daily returns, and lognormal at 18% and 21% vol.
+Usage:
+  python3 sim/rotation_check.py data/quotes/<SPY snapshot>.json [data/quotes/<QQQ or IWM snapshot>.json ...]
+Primary snapshot (current position, SPY): {"spot","days","cur":{long,short,qty,cash},"q":{strike:[bid,ask]}}
+Extra snapshots add "underlying" and "returns" (CSV of daily closes), e.g. "QQQ", "data/qqq_daily.csv".
+Liquid $5 strikes only; fills at the natural price. Two models per underlying:
+block bootstrap of its own 2021-26 daily returns, and lognormal at 18%/21% vol scaled by
+the underlying's realised vol relative to SPY's.
 """
 import csv, json, sys
 import numpy as np
 from math import log, sqrt
 from statistics import NormalDist
 
-snap = json.load(open(sys.argv[1]))
-S, d = snap["spot"], snap["days"]
-q = {int(k): v for k, v in snap["q"].items()}
-cur = snap["cur"]
 GOAL = 120_000
-T = d / 252
+rng = np.random.default_rng(1)
 
-c = np.array([float(r["close"]) for r in csv.DictReader(open("data/spy_daily.csv"))])
-r = c[1:] / c[:-1] - 1
-rng = np.random.default_rng(1); n = 200_000; b = 10; nb = -(-d // b)
-st = rng.integers(0, len(r) - b, (n, nb))
-ST = S * np.prod(1 + r[(st[..., None] + np.arange(b)).reshape(n, -1)[:, :d]], axis=1)
+def rets(path):
+    c = np.array([float(r["close"]) for r in csv.DictReader(open(path))])
+    return c[1:] / c[:-1] - 1
 
-def p_boot(k): return float(np.mean(ST >= k))
-def p_ln(k, v): return 1 - NormalDist().cdf(log(k / S) / (v * sqrt(T)))
+spy_r = rets("data/spy_daily.csv")
+spy_vol = spy_r[-252:].std() * sqrt(252)
 
-exit_cash = cur["qty"] * 100 * (q[cur["long"]][0] - q[cur["short"]][1]) + cur["cash"]
-print(f"SPY {S}  days {d}  exit value (natural) ${exit_cash:,.0f}  fair ceiling {exit_cash/GOAL:.1%}")
-hold = (p_boot(cur["short"]), p_ln(cur["short"], .18), p_ln(cur["short"], .21))
-print(f"HOLD {cur['long']}/{cur['short']}: boot {hold[0]:.1%}  ln18 {hold[1]:.1%}  ln21 {hold[2]:.1%}")
+class Model:
+    def __init__(self, spot, days, r):
+        self.S, self.d, n, b = spot, days, 200_000, 10
+        nb = -(-days // b)
+        st = rng.integers(0, len(r) - b, (n, nb))
+        self.ST = spot * np.prod(1 + r[(st[..., None] + np.arange(b)).reshape(n, -1)[:, :days]], axis=1)
+        self.scale = (r[-252:].std() * sqrt(252)) / spy_vol
+        self.T = days / 252
+    def boot(self, k): return float(np.mean(self.ST >= k))
+    def ln(self, k, v): return 1 - NormalDist().cdf(log(k / self.S) / (v * self.scale * sqrt(self.T)))
+
+main = json.load(open(sys.argv[1]))
+cur, d = main["cur"], main["days"]
+q0 = {int(k): v for k, v in main["q"].items()}
+exit_cash = cur["qty"] * 100 * (q0[cur["long"]][0] - q0[cur["short"]][1]) + cur["cash"]
+m0 = Model(main["spot"], d, spy_r)
+hold = (m0.boot(cur["short"]), m0.ln(cur["short"], .18), m0.ln(cur["short"], .21))
+print(f"SPY {main['spot']}  days {d}  exit value (natural) ${exit_cash:,.0f}  fair ceiling {exit_cash/GOAL:.1%}")
+print(f"HOLD SPY {cur['long']}/{cur['short']}: boot {hold[0]:.1%}  ln18 {hold[1]:.1%}  ln21 {hold[2]:.1%}")
+
+books = [("SPY", main, m0)]
+for path in sys.argv[2:]:
+    s = json.load(open(path))
+    books.append((s["underlying"], s, Model(s["spot"], d, rets(s["returns"]))))
 
 rows = []
-for k1 in q:
-    for k2 in q:
-        w = k2 - k1
-        if w < 5 or w > 30: continue
-        deb = q[k1][1] - q[k2][0]
-        if deb <= 0 or w - deb <= 0: continue
-        nmin = int(np.ceil((GOAL - exit_cash) / (100 * (w - deb))))
-        if nmin * deb * 100 > exit_cash: continue
-        rows.append((p_boot(k2), p_ln(k2, .18), p_ln(k2, .21), k1, k2, deb, nmin))
+for und, snap, m in books:
+    q = {int(k): v for k, v in snap["q"].items()}
+    for k1 in q:
+        for k2 in q:
+            w = k2 - k1
+            if w < 5 or w > 30: continue
+            deb = q[k1][1] - q[k2][0]
+            if deb <= 0 or w - deb <= 0: continue
+            nmin = int(np.ceil((GOAL - exit_cash) / (100 * (w - deb))))
+            if nmin * deb * 100 > exit_cash: continue
+            rows.append((m.boot(k2), m.ln(k2, .18), m.ln(k2, .21), und, k1, k2, deb, nmin))
 rows.sort(key=lambda x: -min(x[0], x[1]))
 print("Best alternatives (rotate only if >= +5pp on BOTH boot and ln18):")
 for x in rows[:8]:
     ok = x[0] - hold[0] >= .05 and x[1] - hold[1] >= .05
-    print(f"  {x[3]}/{x[4]} debit {x[5]:.2f} x{x[6]}: boot {x[0]:.1%} ln18 {x[1]:.1%} ln21 {x[2]:.1%}  {'ROTATE' if ok else '-'}")
+    print(f"  {x[3]} {x[4]}/{x[5]} debit {x[6]:.2f} x{x[7]}: boot {x[0]:.1%} ln18 {x[1]:.1%} ln21 {x[2]:.1%}  {'ROTATE' if ok else '-'}")
