@@ -720,3 +720,26 @@ Rules for this account:
 2. Run `sim/rotation_check.py` with all three snapshots (the spread is under $3, so this is a rescue review).
 3. Switch only if ≥ +5 points on BOTH models; execute per rule 2a (close the SPY spread, confirm the fill, open the new spread, same check-in). Otherwise hold.
 4. No exit to cash. Next: CPI on 10 Dec.
+
+## 2026-12-08 — Main check (11:15 pm SGT / 10:15 am US Eastern) — first three-fund test (rescue review)
+
+**Snapshot (live quotes, 15:15 UTC; all timestamps from today)**
+- SPY **721.8** (range 722.00–725.77, previous close 721.09). QQQ 646.0 (+0.3%). IWM 269.6 (−0.7%).
+- 750C bid 2.27 / ask 2.28; 770C bid 0.35 / ask 0.36. Spread mid ≈ **$1.92**; exit at the natural price **$1.91**.
+- Sleeve ≈ **$14.0k** at the natural price (−72%). 17 trading days to expiry.
+- Spread under $3, so the rescue review applies. Positions intact, no open orders.
+
+**Rotation / rescue test**
+- Snapshots: `data/quotes/2026-12-08_1515Z.json` (SPY), `_QQQ.json`, `_IWM.json`. All Dec-31 contracts exist with live quotes.
+- Fair ceiling: 11.7%.
+- **Hold SPY 750/770:** bootstrap 6.4%, lognormal-18% 8.3%, lognormal-21% 11.8%.
+- **Best overall, IWM 285/290 × 232 at $0.42:** bootstrap 9.0%, lognormal-18% 12.8%. That's **+2.6 / +4.5 points**: **fails the bar.**
+- **Best SPY, 755/765 × 118 at $0.97:** +2.5 / +2.4 points; fails.
+- **QQQ:** no QQQ spread made the top eight. Its spreads are priced at higher implied volatility, which absorbs the extra upside.
+- **Liquidity note:** QQQ Dec-31 quotes showed only 3–20 contracts at the inside price. A 200+ lot would move prices; IWM's 285/290 depth is better (185–231).
+
+**Decision: HOLD SPY 750/770 × 60.** No rule triggered; nothing placed. Logged in `data/decisions.csv`.
+
+**Status:** the odds of reaching the Phase 1 target are now about 6–12%. Nothing in three funds beats the current spread by enough to justify paying to switch.
+
+**Next:** CPI on 10 Dec (8:30 am US Eastern). Friday 11 Dec is the first weekly scorecard.

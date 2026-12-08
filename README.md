@@ -9,7 +9,7 @@ A trading log and research repo for one goal: grow a **$50,000 USD** base portfo
 
 > ⚠️ **Paper trading only, on Alpaca.** No orders are placed, changed or cancelled on Interactive Brokers (IBKR) or any live-money account. The Alpaca paper account holds $100,000; the plan trades only a $50,000 sleeve of it.
 
-## Status (updated 8 Dec 2026, 9:40 pm SGT)
+## Status (updated 8 Dec 2026, 11:15 pm SGT)
 
 - **Phase 1 position: OPEN ✅**
   - Long 60 × SPY 31-Dec-2026 750/770 bull call spreads, **filled at $7.91** ($47,460).
@@ -17,8 +17,8 @@ A trading log and research repo for one goal: grow a **$50,000 USD** base portfo
 - **Payoff:** if SPY ≥ 770 on 31 Dec (+4.3% from 738.6 at entry), the sleeve is worth **$122,540**.
   - Breakeven: SPY 757.91.
   - Maximum loss: $47,460.
-- **7 Dec main check (rescue review):** SPY 722.8. Spread worth $2.24 at exit; sleeve **≈ $16.0k (−68%)**. Odds of reaching the goal: about 7–13%.
-  - The best alternative was +2.5 to +2.8 points better, **failing the 5-point bar**. **Hold.**
+- **8 Dec main check (rescue review, SPY/QQQ/IWM):** SPY 721.8. Spread worth $1.91 at exit; sleeve **≈ $14.0k (−72%)**. Odds of reaching the goal: about 6–12%.
+  - Best alternative: IWM 285/290, +2.6 to +4.5 points better, **failing the 5-point bar**. **Hold.**
   - Positions intact; no open orders.
 - **Account:** Alpaca paper, opened 17 Nov after the connector was reconnected (earlier attempts were rejected with HTTP 403). See the [journal](journal/JOURNAL.md).
 
