@@ -14,6 +14,12 @@
 - **Record keeping:** every analysis, decision, order, fill and strategy change goes in `journal/JOURNAL.md`, newest entry at the bottom. Any change to the plan or risk rules also updates `STRATEGY.md`. The Status section of `README.md` stays current.
 - **Git:** commit and push after each update, to branch `claude/happy-hopper-8qjp0n`.
 
+## Broker access
+- First choice: the Alpaca paper MCP connector (`mcp__Alpaca_Paper_Trading__*`).
+- **Fallback (added 9 Dec):** if the connector is signed out, use `tools/alpaca_paper.py`, a REST client hard-coded to `paper-api.alpaca.markets` (trading) and `data.alpaca.markets` (quotes).
+  - It needs the "Trading projects" cloud environment, whose network secrets add the `APCA-API-KEY-ID` and `APCA-API-SECRET-KEY` headers for both hosts.
+  - Never point it at `api.alpaca.markets` (live).
+
 ## Schedule
 - **9:40 pm SGT, pre-market prep (read-only):**
   - Covers news, economic data and SPY's pre-market price.

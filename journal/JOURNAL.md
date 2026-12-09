@@ -761,3 +761,10 @@ Rules for this account:
 - The position is presumed unchanged (60 × SPY 750/770, defined risk, last valued at about $14k on 8 Dec). It can't be confirmed until the user signs back in.
 - No `data/decisions.csv` row today, since no test was run.
 - The next check runs automatically. Once access is back, it reconciles positions first, then runs the normal SPY/QQQ/IWM test. **CPI is tomorrow (10 Dec).**
+
+## 2026-12-09 — API-key fallback for Alpaca (user request)
+
+- **User asked** whether I can connect with API keys instead of the signed-out connector. Yes, as a fallback.
+- **Created** the personal cloud environment **"Trading projects"** (for `klng86/claude-trader` and `klng86/options-portfolio-analysis`). It allows `paper-api.alpaca.markets` and `data.alpaca.markets`; this session moved onto it. Both hosts answer **401**: reachable, keys not yet added.
+- **Added** `tools/alpaca_paper.py`, a paper-only REST client (clock, account, positions, orders, stock and option quotes, multi-leg orders). It is hard-coded to the paper trading host. Documented in `CLAUDE.md` under "Broker access".
+- **Needed from the user:** add the paper API key ID and secret as network secrets in that environment's settings. Alpaca uses two headers, which the in-chat key form can't hold.
