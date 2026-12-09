@@ -16,7 +16,11 @@
 
 ## Broker access
 - First choice: the Alpaca paper MCP connector (`mcp__Alpaca_Paper_Trading__*`).
-- **Fallback (added 9 Dec):** if the connector is signed out, use `tools/alpaca_paper.py`, a REST client hard-coded to `paper-api.alpaca.markets` (trading) and `data.alpaca.markets` (quotes).
+- **Second route (added 9 Dec): Composio's Alpaca toolkit** (`COMPOSIO_MULTI_EXECUTE_TOOL` with `ALPACA_*` tools, connection `alpaca_take-deed`).
+  - Verified as the paper account **PA3U4098Z**. **Check that `account_number` starts with `PA` before every trading session.** If it doesn't, stop: it isn't the paper account.
+  - Composio's `ALPACA_SUBMIT_ORDER` warns it can trade real money on a live connection, so the `PA` check is mandatory.
+  - Its data plan has no SIP stock quotes; use `feed: iex` for stock prices. Option quotes (OPRA) work.
+- **Third route (added 9 Dec):** if the connector is signed out, use `tools/alpaca_paper.py`, a REST client hard-coded to `paper-api.alpaca.markets` (trading) and `data.alpaca.markets` (quotes).
   - It needs the "Trading projects" cloud environment, whose network secrets add the `APCA-API-KEY-ID` and `APCA-API-SECRET-KEY` headers for both hosts.
   - Never point it at `api.alpaca.markets` (live).
 

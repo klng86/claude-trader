@@ -768,3 +768,26 @@ Rules for this account:
 - **Created** the personal cloud environment **"Trading projects"** (for `klng86/claude-trader` and `klng86/options-portfolio-analysis`). It allows `paper-api.alpaca.markets` and `data.alpaca.markets`; this session moved onto it. Both hosts answer **401**: reachable, keys not yet added.
 - **Added** `tools/alpaca_paper.py`, a paper-only REST client (clock, account, positions, orders, stock and option quotes, multi-leg orders). It is hard-coded to the paper trading host. Documented in `CLAUDE.md` under "Broker access".
 - **Needed from the user:** add the paper API key ID and secret as network secrets in that environment's settings. Alpaca uses two headers, which the in-chat key form can't hold.
+
+## 2026-12-09 — Broker access restored via Composio; catch-up check (11:46 pm SGT / 10:46 am US Eastern)
+
+**Access**
+- The user connected Alpaca through **Composio**. Read-only verification: account **PA3U4098Z** ("PA" = paper). It holds the same positions (long 60 × 750C, short 60 × 770C), the same $52,534.41 cash, no open orders, trading not blocked. It is the same paper account as before.
+- Recorded as the second broker route in `CLAUDE.md`, with a mandatory `PA` check before trading.
+- Limits: no SIP stock data (IEX used instead); OPRA option quotes work.
+
+**Snapshot (live quotes, 15:46 UTC)**
+- SPY **725.4** (IEX); QQQ 653.7; IWM 272.4. VIX closed 21.83 on 8 Dec.
+- 750C bid 2.41 / ask 2.43; 770C bid 0.31 / ask 0.32. Spread mid ≈ **$2.11**; exit at the natural price **$2.09**.
+- Sleeve ≈ **$15.1k** at the natural price (−70%). 16 trading days to expiry. The rescue review applies.
+
+**Rescue / rotation test** (SPY + QQQ + IWM snapshots `2026-12-09_1546Z*`)
+- Fair ceiling: 12.6%.
+- **Hold:** bootstrap 7.5%, lognormal-18% 9.4%, lognormal-21% 13.0%.
+- **Best alternative, IWM 285/290 × 237 at $0.56:** bootstrap 12.1%, lognormal-18% 15.8%. That's **+4.6 / +6.4 points**: **fails the bar** (bootstrap edge under 5).
+- This is the closest an alternative has come since 1 Dec. IWM's 285/290 depth (12–79 at the inside price) is also thin for 237 contracts.
+- Best SPY: 755/765 × 117, +2.9 / +2.7 points.
+
+**Decision: HOLD.** Nothing placed. Logged in `data/decisions.csv`.
+
+**Watch:** IWM 285/290 is near the threshold. Re-test after **CPI tomorrow (10 Dec, 8:30 am US Eastern)**.
