@@ -754,3 +754,10 @@ Rules for this account:
 ### Today's plan (for the 11:15 pm SGT check)
 1. If Alpaca is back, run the normal check: fresh SPY/QQQ/IWM snapshots and the rescue/rotation test (bar: ≥ +5 points on both models; execution per rule 2a).
 2. If Alpaca is still down, **no trading is possible**. Log it and hold. The position is defined-risk, and the worst case is the remaining ~$14k premium.
+
+## 2026-12-09 — Main check (11:15 pm SGT / 10:15 am US Eastern) — ⚠️ no broker access
+
+- The Alpaca paper connector is **still signed out**; the reconnect was refused again. No positions, quotes or orders are available, so **no assessment and no trading were possible.**
+- The position is presumed unchanged (60 × SPY 750/770, defined risk, last valued at about $14k on 8 Dec). It can't be confirmed until the user signs back in.
+- No `data/decisions.csv` row today, since no test was run.
+- The next check runs automatically. Once access is back, it reconciles positions first, then runs the normal SPY/QQQ/IWM test. **CPI is tomorrow (10 Dec).**
