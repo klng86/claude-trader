@@ -1,7 +1,7 @@
 # Standing instructions for Claude in this repo
 
 ## The one guardrail (user, 8 Dec 2026)
-**Paper trading only.** No live-money trading anywhere: never place, modify or cancel orders on IBKR or any other live account. Trade only through the Alpaca paper tools. Read-only data calls (IBKR included) are fine for research.
+**Paper trading only.** No live-money trading anywhere: never place, modify or cancel orders on IBKR or any other live account. Trade only in the Alpaca **paper** account (see Broker access). Read-only data calls (IBKR included) are fine for research.
 
 ## Claude's own operating discipline (my judgement; may change it, but log why)
 - Trade a **$50,000 sleeve** of the $100k paper account. The user's original premise is $50k with **no cash injection**. Drawing on the other ~$50k would be an injection and would make the target meaningless, so I keep it untouched.
@@ -15,12 +15,12 @@
 - **Git:** commit and push after each update, to branch `claude/happy-hopper-8qjp0n`.
 
 ## Broker access
-- First choice: the Alpaca paper MCP connector (`mcp__Alpaca_Paper_Trading__*`).
-- **Second route (added 9 Dec): Composio's Alpaca toolkit** (`COMPOSIO_MULTI_EXECUTE_TOOL` with `ALPACA_*` tools, connection `alpaca_take-deed`).
+- The original Alpaca paper MCP connector was removed from the session setup on 9 Dec. Composio is now the primary route (below); use the old connector only if it reappears.
+- **Primary route (added 9 Dec): Composio's Alpaca toolkit** (`COMPOSIO_MULTI_EXECUTE_TOOL` with `ALPACA_*` tools, connection `alpaca_take-deed`).
   - Verified as the paper account **PA3U4098Z**. **Check that `account_number` starts with `PA` before every trading session.** If it doesn't, stop: it isn't the paper account.
   - Composio's `ALPACA_SUBMIT_ORDER` warns it can trade real money on a live connection, so the `PA` check is mandatory.
   - Its data plan has no SIP stock quotes; use `feed: iex` for stock prices. Option quotes (OPRA) work.
-- **Third route (added 9 Dec):** if the connector is signed out, use `tools/alpaca_paper.py`, a REST client hard-coded to `paper-api.alpaca.markets` (trading) and `data.alpaca.markets` (quotes).
+- **Fallback route (added 9 Dec):** if the connector is signed out, use `tools/alpaca_paper.py`, a REST client hard-coded to `paper-api.alpaca.markets` (trading) and `data.alpaca.markets` (quotes).
   - It needs the "Trading projects" cloud environment, whose network secrets add the `APCA-API-KEY-ID` and `APCA-API-SECRET-KEY` headers for both hosts.
   - Never point it at `api.alpaca.markets` (live).
 

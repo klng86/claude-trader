@@ -791,3 +791,15 @@ Rules for this account:
 **Decision: HOLD.** Nothing placed. Logged in `data/decisions.csv`.
 
 **Watch:** IWM 285/290 is near the threshold. Re-test after **CPI tomorrow (10 Dec, 8:30 am US Eastern)**.
+
+## 2026-12-09 — Check-ins switched to Composio
+
+- The original Alpaca MCP connector was removed from the session setup. **Composio is now the primary broker route**; `tools/alpaca_paper.py` is the fallback.
+- Both scheduled check-ins (9:40 pm pre-market, 11:15 pm main) were rewritten. They:
+  1. confirm the account number starts with `PA` (paper) before doing anything
+  2. use IEX for stock prices
+  3. snapshot SPY, QQQ and IWM
+  4. place any order through `ALPACA_SUBMIT_ORDER` (mleg) under the rule-2a protocol
+  5. fall back to the REST client, or log and hold, if Composio is down
+- **Verified today via Composio:** account and positions, open orders, option quotes (OPRA), IEX stock prices, the rotation test, and git push.
+- **Not yet exercised:** an actual order through Composio. The first real one will be checked for fill and account immediately after.
