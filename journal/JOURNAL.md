@@ -743,3 +743,14 @@ Rules for this account:
 **Status:** the odds of reaching the Phase 1 target are now about 6–12%. Nothing in three funds beats the current spread by enough to justify paying to switch.
 
 **Next:** CPI on 10 Dec (8:30 am US Eastern). Friday 11 Dec is the first weekly scorecard.
+
+## 2026-12-09 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern) — ⚠️ data and broker access down
+
+- **The Alpaca paper connector has signed out.** The automatic reconnect was refused, so the user needs to sign in again. Until then I can't read positions or quotes, or trade. The position should be unchanged (long 60 × 750C, short 60 × 770C, no open orders as of the 8 Dec check), but I can't confirm it now.
+- **Backup data sources failed:** Equibles has no intraday quotes on the current plan, and the Yahoo quote tool timed out.
+- **Known:** VIX closed **21.83** on 8 Dec (down from 23.26). Last SPY reading 721.8 (8 Dec, 10:15 am US Eastern).
+- **Tomorrow: CPI** (10 Dec, 8:30 am US Eastern).
+
+### Today's plan (for the 11:15 pm SGT check)
+1. If Alpaca is back, run the normal check: fresh SPY/QQQ/IWM snapshots and the rescue/rotation test (bar: ≥ +5 points on both models; execution per rule 2a).
+2. If Alpaca is still down, **no trading is possible**. Log it and hold. The position is defined-risk, and the worst case is the remaining ~$14k premium.
