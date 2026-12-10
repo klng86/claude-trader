@@ -821,3 +821,26 @@ Rules for this account:
 2. Run the rescue/rotation test. Watch **IWM 285/290** (last test +4.6 / +6.4 points; pre-market 0.49 / 0.59 and 0.23 / 0.24). Switch only if ≥ +5 points on BOTH models, under rule 2a (close, confirm the fill, open, same check-in, size to displayed depth).
 3. With the sleeve under $10k, a switch has to clear about 12× payoff to reach $120k, so expect the candidates to be very narrow out-of-the-money spreads with thin depth. Don't force a fill.
 4. No exit to cash; hold otherwise.
+
+## 2026-12-10 — Main check (11:15 pm SGT / 10:15 am US Eastern), via Composio
+
+**Account:** PA3U4098Z (paper) confirmed. Positions unchanged; no open orders.
+
+**Snapshot (live quotes, 15:15 UTC):** SPY **717.3** (IEX), −1.0% versus the 724.75 close. QQQ 648.0; IWM 268.4.
+- 750C bid 1.13 / ask 1.16; 770C bid 0.16 / ask 0.17.
+- Spread mid ≈ **$0.98**; exit at the natural price **$0.96**.
+- Sleeve ≈ **$8.3k** at the natural price (**−83%**). 15 trading days to expiry.
+- Option implied volatilities fell after CPI. That, plus the lower SPY price, explains the drop from $2.09 yesterday.
+
+**Rescue / rotation test** (`2026-12-10_1515Z*`)
+- Fair ceiling: 6.9%.
+- **Hold:** bootstrap 3.6%, lognormal-18% 5.3%, lognormal-21% 8.3%.
+- **Best, SPY 755/760 × 240 at $0.33:** bootstrap 7.3%, lognormal-18% 9.4% (**+3.7 / +4.1 points**). The 760 bid also showed size 1, too thin for 240 contracts.
+- **IWM 285/290 × 234 at $0.22:** +2.7 / +4.7 points.
+- **Fails the bar.**
+
+**Decision: HOLD.** Nothing placed. Logged in `data/decisions.csv`.
+
+**Honest status:** Phase 1 now needs SPY +7.3% in 15 sessions; my models put that at about 4–8%. The position pays $120k at SPY ≥ 770 on 31 Dec, and its downside is the remaining ~$8k. Holding keeps that call option on a year-end rally alive. Phase 2 planning starts after 31 Dec from whatever remains.
+
+**Next:** Friday 11 Dec main check runs the first weekly scorecard. FOMC is mid-December.

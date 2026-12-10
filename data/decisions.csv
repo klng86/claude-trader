@@ -11,3 +11,4 @@ date,snapshot,alt_long,alt_short,alt_qty,alt_debit,signal,action
 2026-12-07,data/quotes/2026-12-07_1516Z.json,755,765,117,1.10,no,hold
 2026-12-08,data/quotes/2026-12-08_1515Z.json,755,765,118,0.97,no,hold (overall best IWM 285/290 x232 +2.6/+4.5pp)
 2026-12-09,data/quotes/2026-12-09_1546Z.json,755,765,117,1.01,no,hold (via Composio; overall best IWM 285/290 x237 +4.6/+6.4pp)
+2026-12-10,data/quotes/2026-12-10_1515Z.json,755,760,240,0.33,no,hold (IWM 285/290 x234 +2.7/+4.7pp)

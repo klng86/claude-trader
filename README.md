@@ -9,7 +9,7 @@ A trading log and research repo for one goal: grow a **$50,000 USD** base portfo
 
 > ⚠️ **Paper trading only, on Alpaca.** No orders are placed, changed or cancelled on Interactive Brokers (IBKR) or any live-money account. The Alpaca paper account holds $100,000; the plan trades only a $50,000 sleeve of it.
 
-## Status (updated 10 Dec 2026, 9:40 pm SGT)
+## Status (updated 10 Dec 2026, 11:15 pm SGT)
 
 - **Phase 1 position: OPEN ✅**
   - Long 60 × SPY 31-Dec-2026 750/770 bull call spreads, **filled at $7.91** ($47,460).
@@ -17,7 +17,8 @@ A trading log and research repo for one goal: grow a **$50,000 USD** base portfo
 - **Payoff:** if SPY ≥ 770 on 31 Dec (+4.3% from 738.6 at entry), the sleeve is worth **$122,540**.
   - Breakeven: SPY 757.91.
   - Maximum loss: $47,460.
-- **⚠️ 10 Dec pre-market (CPI day):** SPY ≈ 718.7 (−0.8%). Spread ≈ $1.00–1.20; sleeve ≈ **$8.4–9.7k (about −81%)**. Odds of reaching the goal: about 3–9%.
+- **10 Dec main check (CPI day):** SPY 717.3. Spread worth $0.96 at exit; sleeve **≈ $8.3k (−83%)**. Odds of reaching the goal: about 4–8%.
+  - Best alternative: SPY 755/760, +3.7 to +4.1 points better, so **hold**.
 - **9 Dec (via Composio, paper account PA3U4098Z):** SPY 725.4. Spread worth $2.09 at exit; sleeve **≈ $15.1k (−70%)**. Odds of reaching the goal: about 8–13%.
   - Best alternative: IWM 285/290, +4.6 to +6.4 points better, **just under the bar**. **Hold.**
 - **8 Dec main check (rescue review, SPY/QQQ/IWM):** SPY 721.8. Spread worth $1.91 at exit; sleeve **≈ $14.0k (−72%)**. Odds of reaching the goal: about 6–12%.
