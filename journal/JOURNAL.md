@@ -803,3 +803,21 @@ Rules for this account:
   5. fall back to the REST client, or log and hold, if Composio is down
 - **Verified today via Composio:** account and positions, open orders, option quotes (OPRA), IEX stock prices, the rotation test, and git push.
 - **Not yet exercised:** an actual order through Composio. The first real one will be checked for fill and account immediately after.
+
+## 2026-12-10 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern) — CPI day
+
+**Broker route:** Composio. Account **PA3U4098Z** confirmed paper. Positions unchanged (long 60 × 750C, short 60 × 770C); no open orders.
+
+**9 Dec recap:** SPY closed **724.75** (+0.05%); QQQ 653.69 (+0.6%); IWM 272.44 (+0.7%). VIX closed **20.73**.
+
+**Pre-market (after the 8:30 am CPI release):** SPY about **718.7** (**−0.8%**); IWM about 270.1 (−0.9%). I couldn't retrieve the CPI figures (no BLS headline in the feed yet), so the price move is the only read: a firmer-than-hoped print is likely.
+
+**Spread** (pre-market quotes, very wide): 750C 1.24 / 1.50, 770C 0.09 / 0.26, mid ≈ **$1.20**. Position marks give $0.98. Sleeve ≈ **$8.4–9.7k** (about −81%). 15 trading days to expiry.
+
+**Odds of SPY ≥ 770** (needs +7.1%): lognormal about 3–9%. The ceiling at this sleeve value is about 8%.
+
+### Today's plan (for the 11:15 pm SGT check)
+1. Composio: confirm the `PA` account, then save fresh SPY, QQQ and IWM Dec-31 snapshots.
+2. Run the rescue/rotation test. Watch **IWM 285/290** (last test +4.6 / +6.4 points; pre-market 0.49 / 0.59 and 0.23 / 0.24). Switch only if ≥ +5 points on BOTH models, under rule 2a (close, confirm the fill, open, same check-in, size to displayed depth).
+3. With the sleeve under $10k, a switch has to clear about 12× payoff to reach $120k, so expect the candidates to be very narrow out-of-the-money spreads with thin depth. Don't force a fill.
+4. No exit to cash; hold otherwise.
