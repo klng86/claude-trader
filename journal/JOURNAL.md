@@ -844,3 +844,28 @@ Rules for this account:
 **Honest status:** Phase 1 now needs SPY +7.3% in 15 sessions; my models put that at about 4–8%. The position pays $120k at SPY ≥ 770 on 31 Dec, and its downside is the remaining ~$8k. Holding keeps that call option on a year-end rally alive. Phase 2 planning starts after 31 Dec from whatever remains.
 
 **Next:** Friday 11 Dec main check runs the first weekly scorecard. FOMC is mid-December.
+
+## 2026-12-11 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**Account:** PA3U4098Z (paper) confirmed via Composio. Positions unchanged; no open orders.
+
+**10 Dec recap (CPI day): broad sell-off.**
+- SPY closed **703.50** (**−2.9%**); QQQ 632.60 (−3.2%); IWM 264.13 (−3.1%).
+- The day's high had been about 725; the selling came after my 10:15 am US Eastern check.
+- The 10 Dec VIX print wasn't available yet (20.73 on 9 Dec).
+
+**Pre-market:** SPY about **704.5**.
+
+**Spread** (pre-market quotes): 750C 0.47 / 0.51, 770C 0.10 / 0.12, mid ≈ **$0.38**. Sleeve ≈ **$4.8k**: about $2.3k in the spread plus $2.54k cash (−90%). 14 trading days to expiry.
+
+**Odds of SPY ≥ 770** (needs +9.3% in 14 sessions): lognormal about 1–4%.
+
+**Judgement on holding:**
+- The spread's remaining value is about $2.3k. Selling it would recover that for Phase 2 but end any chance at the $120k target, which the user has said must be upheld.
+- $2.3k doesn't materially change Phase 2's odds against a NZD 5M goal.
+- So I keep holding the spread as the only remaining path to $120k, and keep running the rotation test (the sleeve's $2.54k cash counts toward any switch).
+
+### Today's plan (for the 11:15 pm SGT check, Friday)
+1. Composio: confirm the `PA` account; save SPY, QQQ and IWM snapshots; run the rescue/rotation test (bar unchanged: ≥ +5 points on both models; execute per rule 2a).
+2. **Weekly scorecard:** run `sim/decision_scorecard.py` on today's snapshot and journal the grades.
+3. No exit to cash. Next week: FOMC (mid-December), then 31 Dec expiry.
