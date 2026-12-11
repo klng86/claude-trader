@@ -869,3 +869,25 @@ Rules for this account:
 1. Composio: confirm the `PA` account; save SPY, QQQ and IWM snapshots; run the rescue/rotation test (bar unchanged: ≥ +5 points on both models; execute per rule 2a).
 2. **Weekly scorecard:** run `sim/decision_scorecard.py` on today's snapshot and journal the grades.
 3. No exit to cash. Next week: FOMC (mid-December), then 31 Dec expiry.
+
+## 2026-12-11 — Main check (11:15 pm SGT / 10:15 am US Eastern), via Composio — and first weekly scorecard
+
+**Account:** PA3U4098Z (paper) confirmed. Positions unchanged; no open orders.
+
+**Snapshot (live quotes, 15:15 UTC):** SPY **703.6** (IEX), flat versus the 703.50 close. QQQ 634.4; IWM 263.85.
+- 750C bid 0.42 / ask 0.48; 770C bid 0.05 / ask 0.06. Spread mid ≈ **$0.40**; exit at the natural price **$0.36**.
+- Sleeve ≈ **$4.7k** at the natural price ($2.16k spread + $2.54k cash), **−91%**. 14 trading days to expiry.
+
+**Rescue / rotation test** (`2026-12-11_1515Z*`)
+- Fair ceiling: 3.9%.
+- **Hold:** bootstrap 0.8%, lognormal-18% 1.7%, lognormal-21% 3.4%.
+- **Best, IWM 280/290 × 120 at $0.37 (or 285/290 × 236):** bootstrap 2.4%, lognormal-18% 5.3%. That's **+1.6 / +3.6 points**: **fails.**
+
+**Decision: HOLD.** Nothing placed.
+
+**Weekly scorecard** (`sim/decision_scorecard.py` against today's snapshot; path taken = $4,910)
+- **All 13 logged decisions (20 Nov – 10 Dec): holding beat the rejected alternative**, by $243 to $3,150.
+- That includes **1 Dec**, the one day the 5-point rule fired. Last week's hindsight said switching would have been about $965 better; after this week's fall it would now be **$2,364 worse**. Narrower, more out-of-the-money spreads lost value faster in the sell-off.
+- **Calibration:** the bar is not too strict. If anything, the one signal it gave was noise. **Keep the 5-point threshold unchanged.**
+
+**Status:** the odds of reaching $120k by 31 Dec are about 1–3%. The spread stays on as the only path to $120k; maximum further loss about $2.2k. Next week: FOMC.
