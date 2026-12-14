@@ -909,3 +909,21 @@ Rules for this account:
 ### Today's plan (for the 11:15 pm SGT check)
 1. Confirm the `PA` account. Save SPY, QQQ and IWM snapshots (SPY strikes 700–770, QQQ 625–690, IWM 260–290). Run the rotation test; bar unchanged at ≥ +5 points on both models, executed per rule 2a.
 2. Hold otherwise. The spread is the only path to $120k, with about $1.4k at risk. No exit to cash.
+
+## 2026-12-14 — Main check (11:15 pm SGT / 10:15 am US Eastern), via Composio
+
+**Account:** PA3U4098Z (paper) confirmed. Positions unchanged; no open orders.
+
+**Snapshot (live quotes, 15:15 UTC):** SPY **709.1** (+0.5%); QQQ 646.9 (+1.0%); IWM 264.6.
+- 750C bid 0.31 / ask 0.32; 770C bid 0.02 / ask 0.03. Spread mid ≈ **$0.29**; exit at the natural price **$0.28**.
+- Sleeve ≈ **$4.2k** (−92%). 13 trading days to expiry.
+
+**Rescue / rotation test** (`2026-12-14_1515Z*`)
+- Fair ceiling: 3.5%.
+- **Hold:** bootstrap 1.2%, lognormal-18% 2.2%, lognormal-21% 4.2%.
+- **Best, SPY 750/755 × 239 at $0.15:** bootstrap 4.2%, lognormal-18% 6.2%. That's **+3.0 / +4.0 points**: **fails.**
+- IWM 280/290: +1.1 / +3.0 points.
+
+**Decision: HOLD.** Nothing placed.
+
+**Next:** Fed decision this week.
