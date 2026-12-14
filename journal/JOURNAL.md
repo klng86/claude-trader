@@ -891,3 +891,21 @@ Rules for this account:
 - **Calibration:** the bar is not too strict. If anything, the one signal it gave was noise. **Keep the 5-point threshold unchanged.**
 
 **Status:** the odds of reaching $120k by 31 Dec are about 1–3%. The spread stays on as the only path to $120k; maximum further loss about $2.2k. Next week: FOMC.
+
+## 2026-12-14 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**Account:** PA3U4098Z (paper) confirmed via Composio. Positions unchanged; no open orders.
+
+**11 Dec recap:** SPY closed **705.29** (+0.25%); QQQ 640.57 (+1.3%); IWM 263.25 (−0.3%). VIX closed 23.25 (26.23 on 10 Dec).
+
+**Pre-market:** no SPY print on the IEX feed yet; IWM 264.44 (+0.5%).
+
+**Spread** (pre-market quotes, wide): 750C 0.23 / 0.36, 770C 0.04 / 0.07, mid ≈ **$0.24**. Sleeve ≈ **$4.0k** (about $1.4k spread + $2.54k cash; −92%). 13 trading days to expiry.
+
+**Odds of SPY ≥ 770** (needs +9.2%): lognormal under 1–3%.
+
+**Calendar:** Fed decision this week; 25 Dec market closed; 31 Dec expiry.
+
+### Today's plan (for the 11:15 pm SGT check)
+1. Confirm the `PA` account. Save SPY, QQQ and IWM snapshots (SPY strikes 700–770, QQQ 625–690, IWM 260–290). Run the rotation test; bar unchanged at ≥ +5 points on both models, executed per rule 2a.
+2. Hold otherwise. The spread is the only path to $120k, with about $1.4k at risk. No exit to cash.
