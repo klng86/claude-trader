@@ -964,3 +964,23 @@ Rules for this account:
 - SPY 700.0; the sleeve is about $3.4k (spread about $0.07 by marks plus $2.54k cash).
 - The option quotes 9 minutes after the open were **not sane**: the 755C (0.11 / 0.12) was quoted above the 750C (0.06 / 0.07). Not traded on.
 - The **11:15 pm SGT main check** (10:15 am US Eastern) will run the test on settled quotes under rule 2d, and execute if it says ROTATE. The check-in prompt is updated to do this and to reject crossed quotes.
+
+## 2026-12-15 — Main check (11:15 pm SGT / 10:15 am US Eastern) — first run under low-odds rule 2d
+
+**Account:** PA3U4098Z (paper) confirmed. Positions unchanged; no open orders.
+
+**Snapshot (15:15 UTC):** SPY **694.1** (−0.5%); QQQ 630.8; IWM 259.0.
+- 750C bid 0.06 / ask 0.07; 770C bid 0.01 / ask 0.02. Exit value at the natural price is **$0.04 per spread**.
+- Sleeve ≈ **$2.8k** ($240 spread + $2,540 cash; −94%). 12 trading days to expiry.
+
+**Quote sanity:** SPY 760C (0.07 / 0.08) was quoted above 755C (0.01 / 0.02), and IWM 290C (0.05 / 0.06) above 285C (0.01 / 0.03). Those strikes are excluded; the test ran only on consistent strikes.
+
+**Rotation test** (`2026-12-15_1515Z*`, rule 2d active since holding's lognormal-18% odds are under 5%)
+- Fair ceiling: **2.3%**.
+- **Hold:** bootstrap 0.1%, lognormal-18% 0.4%, lognormal-21% 1.2%.
+- **Best, SPY 750/765 × 79 at $0.06:** bootstrap 0.3%, lognormal-18% 0.7%. That's 3× / 1.75× holding, but only **+0.2 / +0.3 points**: **fails** the ≥ 1-point floor.
+- Why so little: turning $2.8k into $120k needs about a 43× payoff, which only spreads ending around 760+ can give. Every candidate still needs SPY up about 9–10%, so no structure moves the odds meaningfully.
+
+**Decision: HOLD.** Nothing placed.
+
+**Assessment:** the low-odds rule is now in place. Today it confirms that the cash left can't buy a materially better chance. Phase 1 is effectively decided unless SPY rallies about 10% by 31 Dec. Next step: write the Phase 2 plan this week.

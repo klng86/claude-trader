@@ -14,3 +14,4 @@ date,snapshot,alt_long,alt_short,alt_qty,alt_debit,signal,action
 2026-12-10,data/quotes/2026-12-10_1515Z.json,755,760,240,0.33,no,hold (IWM 285/290 x234 +2.7/+4.7pp)
 2026-12-11,data/quotes/2026-12-11_1515Z.json,750,760,120,0.34,no,hold (IWM 280/290 x120 +1.6/+3.6pp)
 2026-12-14,data/quotes/2026-12-14_1515Z.json,750,755,239,0.15,no,hold (+3.0/+4.0pp)
+2026-12-15,data/quotes/2026-12-15_1515Z.json,750,765,79,0.06,no,hold (rule 2d: best +0.2/+0.3pp; inverted 755/760 strikes excluded)
