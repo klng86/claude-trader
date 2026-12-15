@@ -927,3 +927,20 @@ Rules for this account:
 **Decision: HOLD.** Nothing placed.
 
 **Next:** Fed decision this week.
+
+## 2026-12-15 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**Account:** PA3U4098Z (paper) confirmed via Composio. Positions unchanged; no open orders.
+
+**14 Dec recap:** SPY closed **697.43** (−1.1%, after trading up to about 709 at my check); QQQ 631.80 (−1.4%); IWM 260.92 (−0.9%).
+
+**Pre-market:** no fresh SPY print on the IEX feed; QQQ about 636.95 (+0.8%).
+
+**Spread** (pre-market quotes, very wide): 750C 0.13 / 0.23, 770C 0.01 / 0.04, mid ≈ **$0.16**. Sleeve ≈ **$3.5k** (about $0.9k spread + $2.54k cash; −93%). 12 trading days to expiry.
+
+**Odds of SPY ≥ 770** (needs +10.4%): **under 1%** on every model.
+
+### Today's plan (for the 11:15 pm SGT check)
+- Confirm the `PA` account, save snapshots, and run the rotation test (same bar, same protocol). Hold otherwise.
+- The spread's remaining value is under $1k. Selling it gains almost nothing for Phase 2, and holding keeps the only path to $120k.
+- **Phase 2 preparation:** starting this week I'll draft the post-31-Dec plan in `STRATEGY.md`, so it's ready to go live on 4 Jan with whatever the sleeve holds (about $2.5–3.5k).
