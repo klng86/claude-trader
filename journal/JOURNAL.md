@@ -944,3 +944,23 @@ Rules for this account:
 - Confirm the `PA` account, save snapshots, and run the rotation test (same bar, same protocol). Hold otherwise.
 - The spread's remaining value is under $1k. Selling it gains almost nothing for Phase 2, and holding keeps the only path to $120k.
 - **Phase 2 preparation:** starting this week I'll draft the post-31-Dec plan in `STRATEGY.md`, so it's ready to go live on 4 Jan with whatever the sleeve holds (about $2.5–3.5k).
+
+## 2026-12-15 — Rule correction: the 5-point bar couldn't fire at low odds (prompted by the user)
+
+**User asked** why I made no adjustment with the odds under 1%.
+
+**My error**
+- The rotation rule required **+5 percentage points on both models**. I set it on 18 Nov, when holding's odds were about 20%.
+- Once the sleeve fell to about $3–5k, the **fair ceiling for any position dropped to about 3–4%**, so +5 points became mathematically impossible. The rule kept saying HOLD whatever the alternatives offered.
+- Example: on **14 Dec**, SPY 750/755 × 239 scored 4.2% / 6.2% against holding's 1.2% / 2.2%, about **3× the odds**, and was rejected.
+- I should have caught this when the odds fell below 5% (about 7–8 Dec).
+
+**Fix: new STRATEGY.md rule 2d**
+- When holding's lognormal-18% odds are **below 5%**, rotate if the alternative is **≥ 2× holding's odds AND ≥ +1 point on BOTH models**.
+- Execution rule 2a and the depth checks still apply. `sim/rotation_check.py` now applies this automatically.
+- Re-run on the 14 Dec snapshot, it flags 750/755 (and 745/760, 750/760) as ROTATE.
+
+**Today (9:39 am US Eastern, via Composio, PA3U4098Z):**
+- SPY 700.0; the sleeve is about $3.4k (spread about $0.07 by marks plus $2.54k cash).
+- The option quotes 9 minutes after the open were **not sane**: the 755C (0.11 / 0.12) was quoted above the 750C (0.06 / 0.07). Not traded on.
+- The **11:15 pm SGT main check** (10:15 am US Eastern) will run the test on settled quotes under rule 2d, and execute if it says ROTATE. The check-in prompt is updated to do this and to reject crossed quotes.

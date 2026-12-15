@@ -62,7 +62,11 @@ for und, snap, m in books:
             if nmin * deb * 100 > exit_cash: continue
             rows.append((m.boot(k2), m.ln(k2, .18), m.ln(k2, .21), und, k1, k2, deb, nmin))
 rows.sort(key=lambda x: -min(x[0], x[1]))
-print("Best alternatives (rotate only if >= +5pp on BOTH boot and ln18):")
+low = hold[1] < 0.05
+print("Best alternatives (rule: " + ("LOW-ODDS: >= 2x hold AND >= +1pp on BOTH boot and ln18" if low else ">= +5pp on BOTH boot and ln18") + "):")
 for x in rows[:8]:
-    ok = x[0] - hold[0] >= .05 and x[1] - hold[1] >= .05
+    if low:
+        ok = all(x[i] >= 2 * hold[i] and x[i] - hold[i] >= .01 for i in (0, 1))
+    else:
+        ok = x[0] - hold[0] >= .05 and x[1] - hold[1] >= .05
     print(f"  {x[3]} {x[4]}/{x[5]} debit {x[6]:.2f} x{x[7]}: boot {x[0]:.1%} ln18 {x[1]:.1%} ln21 {x[2]:.1%}  {'ROTATE' if ok else '-'}")
