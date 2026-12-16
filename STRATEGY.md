@@ -44,7 +44,7 @@ The strategy can use several trades; it does not have to be one bet. We still **
 - Splitting into several smaller bets adds trading costs and time decay, so it lowers the odds rather than raising them.
 
 Each daily check-in can add, replace or rotate trades under these rules:
-1. **Take profit early:** if the position is worth ≥ $117k (spread ≥ $19.50), close it. The target is reached.
+1. **Take profit early:** if the sleeve is worth ≥ $117k, close it. The target is reached. (For 120 × 740/750 plus $1,160 cash from 16 Dec, that means the spread is at $9.70 or more. For the original 60 × 750/770 it was $19.50.)
 2. **Rotation test (added 18 Nov):** every check-in runs `sim/rotation_check.py`. It rotates only if the best alternative improves the hit probability by **at least 5 percentage points on BOTH models** (bootstrap and lognormal), after exit costs, so it doesn't churn on quote noise.
 2c. **Wider search (added 8 Dec):** the rotation test also scores Dec-31 call spreads on **QQQ** and **IWM** (via extra quote snapshots and their own 2021–26 price histories). A switch across underlyings uses the same ≥ 5-point-on-both-models bar and the same execution protocol.
    - **Known bias:** the lognormal model scales volatility by each fund's realised volatility relative to SPY. If the market's implied volatility is lower than that, higher-volatility funds can look cheaper than they are. The bootstrap must agree before any switch.
