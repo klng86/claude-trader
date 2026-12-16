@@ -984,3 +984,20 @@ Rules for this account:
 **Decision: HOLD.** Nothing placed.
 
 **Assessment:** the low-odds rule is now in place. Today it confirms that the cash left can't buy a materially better chance. Phase 1 is effectively decided unless SPY rallies about 10% by 31 Dec. Next step: write the Phase 2 plan this week.
+
+## 2026-12-16 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**Account:** PA3U4098Z (paper) confirmed via Composio. Positions unchanged; no open orders.
+
+**15 Dec recap:** SPY closed **688.57** (−1.3%); QQQ 626.53 (−0.8%); IWM 256.57 (−1.7%). SPY is 11.6% below its 52-week high.
+
+**Spread** (pre-market quotes, wide and partly unreliable: 770C 0.07 / 0.12 is quoted close to 750C 0.13 / 0.15): worth about $0.05 or less. Sleeve ≈ **$2.8k** (−94%). 11 trading days to expiry.
+
+**Odds of SPY ≥ 770** (needs +11.8%): effectively nil (≈ 0.1%).
+
+**Calendar:** the Fed's December decision is expected around today (2:00 pm US Eastern, 3:00 am SGT), after the main check.
+
+### Today's plan (for the 11:15 pm SGT check)
+- Confirm the `PA` account; save sane-quote snapshots; run the rotation test (rule 2d). Expect HOLD: the fair ceiling at $2.8k is about 2%.
+- Hold otherwise. The spread has almost no value left to recover; holding keeps the only path to $120k.
+- **Phase 2 plan** to be drafted this week in `STRATEGY.md`.
