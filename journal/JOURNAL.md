@@ -1001,3 +1001,29 @@ Rules for this account:
 - Confirm the `PA` account; save sane-quote snapshots; run the rotation test (rule 2d). Expect HOLD: the fair ceiling at $2.8k is about 2%.
 - Hold otherwise. The spread has almost no value left to recover; holding keeps the only path to $120k.
 - **Phase 2 plan** to be drafted this week in `STRATEGY.md`.
+
+## 2026-12-16 — Main check (11:15 pm SGT / 10:15 am US Eastern): rotated, after a false signal from a bad quote
+
+**Account:** PA3U4098Z (paper) confirmed before any order. No open orders at start.
+
+**Snapshot (15:15 UTC):** SPY **691.8**; QQQ 635.13; IWM 256.47. Spread 750C 0.06 / 0.07, 770C 0.01 / 0.02. Sleeve ≈ **$2.78k** at the natural exit price. 11 trading days left.
+
+**Rotation test** (`2026-12-16_1515Z*`, rule 2d): holding scored 0.1% / 0.2% / 0.7% (bootstrap / lognormal-18% / lognormal-21%). Best was **IWM 275/280 × 237 at $0.04**, scoring 1.6% / 4.5% / 7.3%, so the script said **ROTATE**.
+
+**What happened, in order (all times UTC):**
+1. **15:17:05: closed SPY 750/770 × 60** (multi-leg limit, $0.04 credit). **Filled at a $0.05 credit** (750C sold at 0.09, 770C bought at 0.04): **+$300**. The sleeve was $2,840 in cash.
+2. **15:17:38: opened IWM 275/280 × 237 at a $0.04 limit.** No fill. Replaced it at $0.05 at 15:19; still no fill.
+3. **15:20: re-quoted.** The 280C was really **0.03 / 0.04**, not 0.11 / 0.13, so the spread cost about **$0.17**. The $0.04 price was a **bad quote** on the 280C, which was the highest strike in the IWM snapshot with nothing above it to check against. The paper engine wouldn't fill against it. **Cancelled the IWM order.**
+4. **Diagnosis:** my hand filter only removed outright inversions. The bad quote was a near-inversion on the edge strike. **I added an automatic convexity filter to `rotation_check.py` (new rule 2e).** Re-run with the filter, the 15:15 snapshot **gives HOLD**: the best valid alternative was SPY 745/750, +0.7 / +1.4 points, which fails the 1-point floor on the bootstrap. **So the close was triggered by a data error.** It cost nothing: the close filled above the natural price, and the old spread's odds were about nil anyway.
+5. **Rule 2a: don't leave the sleeve in cash.** Re-swept SPY, QQQ and IWM at 15:20 (`2026-12-16_1520Z*`). With cash at 0%, the best valid spread was **SPY 740/750**, scoring **0.8% / 1.6% / 3.3%**. That's better than the old 750/770's 0.1% / 0.2% / 0.7%, because it pays at SPY 750 rather than 770.
+   - The 740C quote in that sweep (0.16 / 0.17) was also off; it was 0.26 / 0.28 a minute later. I re-quoted and **resized to 120 × at a $0.23 limit** so that a win still reaches $120k.
+6. **15:21:38: filled 120 × SPY 31-Dec 740/750 at a $0.14 net debit** (740C bought at 0.23, 750C sold at 0.09). **Cost $1,680.**
+
+**New position:** long 120 × SPY 261231 740/750 call spreads, plus **$1,160** cash.
+- **If SPY ≥ 750 on 31 Dec** (+8.4% from 691.8), the sleeve is **$121,160**: the target.
+- Breakeven: SPY 740.14. Maximum loss: $1,680. Sleeve now ≈ **$2.8k**.
+
+**Assessment:** the end result is reasonable. The new spread has better odds than the one it replaced (it needs SPY at 750, not 770). But the route there was a false signal from bad data. Fixes: the rule-2e filter, re-quoting before every opening order, and treating a resting multi-leg order as a sign of a bad quote. `data/decisions.csv` records this row as `yes*`, a signal from bad data.
+- **Scorecard note:** `decision_scorecard.py` grades SPY strikes only, and the IWM signal row is skipped. From now on the "path taken" is the 740/750 position.
+
+**Fed:** the decision is due at 2:00 pm US Eastern, after this check. The position is held through it.

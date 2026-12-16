@@ -35,12 +35,30 @@ class Model:
     def boot(self, k): return float(np.mean(self.ST >= k))
     def ln(self, k, v): return 1 - NormalDist().cdf(log(k / self.S) / (v * self.scale * sqrt(self.T)))
 
+def clean(q, tol=0.01):
+    """Quote sanity filter (added 16 Dec): drop strikes whose mid breaks monotonicity or
+    convexity against both neighbours (i.e. the mid sits above the straight line between the
+    neighbouring strikes' mids), iterating until clean. Also drop the top quoted strike, which
+    has no upper neighbour to validate it (the 16 Dec IWM 280C bad quote was the top strike)."""
+    q = dict(q)
+    while True:
+        ks = sorted(q); mid = {k: (q[k][0] + q[k][1]) / 2 for k in ks}; bad = None
+        for i in range(1, len(ks) - 1):
+            a, k, b = ks[i-1], ks[i], ks[i+1]
+            interp = mid[a] + (mid[b] - mid[a]) * (k - a) / (b - a)
+            if mid[k] > interp + tol or mid[k] > mid[a]:
+                bad = k; break
+        if bad is None: break
+        del q[bad]
+    if q: del q[max(q)]
+    return q
+
 main = json.load(open(sys.argv[1]))
 cur, d = main["cur"], main["days"]
 q0 = {int(k): v for k, v in main["q"].items()}
-exit_cash = cur["qty"] * 100 * (q0[cur["long"]][0] - q0[cur["short"]][1]) + cur["cash"]
+exit_cash = cur["cash"] + (cur["qty"] * 100 * (q0[cur["long"]][0] - q0[cur["short"]][1]) if cur["qty"] else 0)
 m0 = Model(main["spot"], d, spy_r)
-hold = (m0.boot(cur["short"]), m0.ln(cur["short"], .18), m0.ln(cur["short"], .21))
+hold = (m0.boot(cur["short"]), m0.ln(cur["short"], .18), m0.ln(cur["short"], .21)) if cur["qty"] else (0.0, 0.0, 0.0)
 print(f"SPY {main['spot']}  days {d}  exit value (natural) ${exit_cash:,.0f}  fair ceiling {exit_cash/GOAL:.1%}")
 print(f"HOLD SPY {cur['long']}/{cur['short']}: boot {hold[0]:.1%}  ln18 {hold[1]:.1%}  ln21 {hold[2]:.1%}")
 
@@ -51,7 +69,9 @@ for path in sys.argv[2:]:
 
 rows = []
 for und, snap, m in books:
-    q = {int(k): v for k, v in snap["q"].items()}
+    raw = {int(k): v for k, v in snap["q"].items()}
+    q = clean(raw)
+    if set(raw) - set(q): print(f"  {und}: excluded strikes {sorted(set(raw) - set(q))} (quote sanity)")
     for k1 in q:
         for k2 in q:
             w = k2 - k1

@@ -9,14 +9,15 @@ A trading log and research repo for one goal: grow a **$50,000 USD** base portfo
 
 > ⚠️ **Paper trading only, on Alpaca.** No orders are placed, changed or cancelled on Interactive Brokers (IBKR) or any live-money account. The Alpaca paper account holds $100,000; the plan trades only a $50,000 sleeve of it.
 
-## Status (updated 16 Dec 2026, 9:40 pm SGT)
+## Status (updated 16 Dec 2026, 11:15 pm SGT)
 
-- **Phase 1 position: OPEN ✅**
-  - Long 60 × SPY 31-Dec-2026 750/770 bull call spreads, **filled at $7.91** ($47,460).
-  - $2,540 of the sleeve is in cash.
-- **Payoff:** if SPY ≥ 770 on 31 Dec (+4.3% from 738.6 at entry), the sleeve is worth **$122,540**.
-  - Breakeven: SPY 757.91.
-  - Maximum loss: $47,460.
+- **Phase 1 position: OPEN ✅ (rotated 16 Dec)**
+  - Long **120 × SPY 31-Dec-2026 740/750** bull call spreads, filled at **$0.14** ($1,680). **$1,160** of the sleeve is in cash.
+  - Replaced 60 × 750/770 (opened 17 Nov at $7.91), which was closed for a $0.05 credit (+$300).
+- **Payoff:** if SPY ≥ 750 on 31 Dec (+8.4% from 691.8), the sleeve is worth **$121,160**.
+  - Breakeven: SPY 740.14. Maximum loss: $1,680.
+  - Sleeve ≈ **$2.8k (−94%)**. Modelled odds of reaching the goal: 0.8–3.3%. The old spread's odds were 0.1–0.7%.
+- **16 Dec main check:** the rotation began on a false signal caused by a bad IWM quote. The IWM order never filled. I re-ran the search on fresh quotes and moved into the better SPY spread. A new automatic quote-sanity filter (rule 2e) now rejects that kind of quote. Details are in the [journal](journal/JOURNAL.md).
 - **15 Dec main check (new low-odds rule 2d):** SPY 694.1. Sleeve **≈ $2.8k (−94%)**. Odds of reaching the goal: under 1.5%.
   - The best alternative adds only about 0.3 points (the fair ceiling is 2.3%), so **hold**. Phase 2 plan in progress.
 - **Weekly scorecard (11 Dec):** in all 13 decisions so far, holding beat the rejected alternative. The 5-point rule is kept.
