@@ -1027,3 +1027,29 @@ Rules for this account:
 - **Scorecard note:** `decision_scorecard.py` grades SPY strikes only, and the IWM signal row is skipped. From now on the "path taken" is the 740/750 position.
 
 **Fed:** the decision is due at 2:00 pm US Eastern, after this check. The position is held through it.
+
+## 2026-12-17 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match the plan: long 120 × SPY 740C, short 120 × 750C (31 Dec). No open orders.
+
+**16 Dec recap:** SPY closed **696.15** (+1.1%); QQQ 638.94 (+2.0%); IWM 258.54 (+0.8%). VIX 25.4 at the 15 Dec close (the latest available).
+- **Pre-market** (IEX, 8:30–8:35 am US Eastern): QQQ 648.9 (+1.6%), IWM 260.17 (+0.6%). Futures are up on a chip rally ahead of Micron's results after the close. No SPY pre-market print on IEX; it's likely about +1%, near 703.
+
+**News and calendar:**
+- Data due: jobless claims and housing starts (8:30 am), then the Michigan sentiment survey on Friday. No tier-1 releases.
+- The ECB raised rates by 25 bp; the Bank of England held. The Fed's Hammack says "a few more" hikes are needed. Goldman moved its Fed-hike forecast to January.
+- Higher rates are the macro headwind; the chip rally is the tailwind.
+
+**Spread:** pre-market quotes are wide (740C 0.30 / 0.38, 750C 0.16 / 0.23). Mid ≈ **$0.15–0.20**, so the sleeve is ≈ **$3.0–3.6k**. Alpaca marks it at $0.16 (equity $53,059).
+
+**Odds of SPY ≥ 750 by 31 Dec** (from about 703, +6.7%, 10 trading days): lognormal 3.6% at 18% volatility, 6.0% at 21%, 8.6% at 24% (near today's VIX). The bootstrap is likely about 2%. The fair ceiling at $3.3k is about 2.7%.
+
+### Today's plan (for the 11:15 pm SGT check)
+- Confirm the `PA` account; save SPY/QQQ/IWM snapshots with strikes up to 770 / 700 / 290, so the top strike can be validated; run `rotation_check.py` (rule 2e filter on).
+- **Hold by default.** The 740/750 needs SPY +7%. Rotate only if the filtered test says ROTATE and a fresh re-quote confirms the debit (rule 2e).
+- **Triggers:**
+  - SPY ≥ 720: the spread should be worth about $1+. Re-run the test, since a nearer spread may now beat holding on the 5-point rule (holding's lognormal-18% odds would be over 5%).
+  - SPY ≥ 745 late in the month: start working the take-profit (spread ≥ $9.70).
+  - SPY ≤ 685: holding is near nil. Rule 2d applies; expect HOLD unless a cheaper valid spread doubles the odds.
+- **31 Dec window:** if the spread is in the money but below max on the last day, close before the bell.
+- Phase 2 plan still to be drafted this week.
