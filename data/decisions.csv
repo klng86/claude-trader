@@ -16,3 +16,4 @@ date,snapshot,alt_long,alt_short,alt_qty,alt_debit,signal,action
 2026-12-14,data/quotes/2026-12-14_1515Z.json,750,755,239,0.15,no,hold (+3.0/+4.0pp)
 2026-12-15,data/quotes/2026-12-15_1515Z.json,750,765,79,0.06,no,hold (rule 2d: best +0.2/+0.3pp; inverted 755/760 strikes excluded)
 2026-12-16,data/quotes/2026-12-16_1515Z.json,275,280,237,0.04,yes*,"ROTATED (see note): signal IWM 275/280 was a bad 280C quote (filter now rejects it). Closed SPY 750/770 x60 @0.05 credit; IWM order never filled; re-swept from cash; opened SPY 740/750 x120 @0.14 (0.8/1.6/3.3% vs old hold 0.1/0.2/0.7%)"
+2026-12-17,data/quotes/2026-12-17_1515Z.json,275,280,236,0.24,no,"hold (IWM 275/280 +2.2/+2.9pp; 5-point rule back in force as hold ln18 7.6%)"

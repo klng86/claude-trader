@@ -1053,3 +1053,20 @@ Rules for this account:
   - SPY ≤ 685: holding is near nil. Rule 2d applies; expect HOLD unless a cheaper valid spread doubles the odds.
 - **31 Dec window:** if the spread is in the money but below max on the last day, close before the bell.
 - Phase 2 plan still to be drafted this week.
+
+## 2026-12-17 — Main check (11:15 pm SGT / 10:15 am US Eastern): strong rally, hold
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 120 × 740C, short 120 × 750C (31 Dec). No open orders.
+
+**Snapshot (15:15 UTC):** SPY **712.43** (+2.3% on the day, a chip-led rally); QQQ 659.3 (+3.2%); IWM 263.2 (+1.8%).
+- 740C bid 0.90 / ask 0.92; 750C bid 0.34 / ask 0.35. The spread exits at **$0.55** at the natural price and is marked at $0.59 (entry $0.14).
+- Sleeve ≈ **$7.8k** at the natural price, ≈ $8.2k at marks (account equity $58,219), up from $2.8k yesterday. 10 trading days left.
+
+**Rotation test** (`2026-12-17_1515Z*`): fair ceiling 6.5%.
+- **Hold:** bootstrap **4.2%**, lognormal-18% **7.6%**, lognormal-21% **11.0%**. Since lognormal-18% is now above 5%, the normal **5-point rule** applies again instead of rule 2d.
+- **Best, IWM 275/280 × 236 at $0.24:** 6.4% / 10.5% / 14.2%, which is **+2.2 / +2.9 points**: fails. The best SPY alternatives score below holding.
+- **Filter note:** the rule-2e filter dropped SPY 770 (0.11 / 0.12, priced above 765) and also our own 750 strike. The 750 mid was $0.0025 over the tolerance line, which looks like a borderline case rather than a bad quote. Holding's value uses the raw quotes, so it isn't affected; only 750-strike alternatives were left out. I'll watch whether the $0.01 tolerance is too tight.
+
+**Decision: HOLD.** Nothing placed.
+
+**Assessment:** yesterday's switch to 740/750 is paying off. The spread is up about 4× from its $0.14 entry, and the odds of reaching the goal are up from about 1–3% to 4–11%. SPY needs another +5.3% to reach 750. Take-profit is at a spread of $9.70 or more.
