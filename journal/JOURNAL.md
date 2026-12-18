@@ -1094,3 +1094,31 @@ Rules for this account:
   - SPY ≤ 700: holding's odds fall back under 5%; rule 2d applies.
 - **Weekly scorecard:** run `python3 sim/decision_scorecard.py` on tonight's snapshot and journal the grades. Fix the scorecard so it understands the 16 Dec rotation (it assumes the original 750/770 path) if needed.
 - **31 Dec window:** if in the money but below max on the last day, close before the bell.
+
+## 2026-12-18 — Main check (11:15 pm SGT / 10:15 am US Eastern) + weekly scorecard: hold
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 120 × 740C, short 120 × 750C. No open orders.
+
+**Snapshot (15:15 UTC):** SPY **719.34** (flat; it held Thursday's +3.3% despite the Micron dip in futures); QQQ 666.9; IWM 266.3.
+- 740C 1.29 / 1.33, 750C 0.30 / 0.32. The spread exits at **$0.97** at the natural price; marked at $0.98.
+- Sleeve ≈ **$12.8k** at the natural price, ≈ **$13.2k** at marks (account equity $62,899; **−74%**). 9 trading days left.
+
+**Rotation test** (`2026-12-18_1515Z*`): fair ceiling 10.7%.
+- **Hold:** bootstrap **6.8%**, lognormal-18% **11.0%**, lognormal-21% **14.6%**.
+- **Best, IWM 275/280 × 236 at $0.44:** 10.2% / 14.1% / 17.9%, so **+3.4 / +3.1 points**: fails the 5-point bar. Every SPY alternative scores at or below holding.
+- The quote filter dropped SPY 755 (0.21 / 0.22, above the line between 750 and 760), 765 and 770, which are inverted against 760. Holding uses the raw quotes.
+
+**Decision: HOLD.** Nothing placed.
+
+### Weekly scorecard (`decision_scorecard.py` vs today's snapshot)
+- **Path taken:** hold 750/770 to 16 Dec, then 740/750 × 120. **Worth $13,160** today at mids.
+- **All 16 graded past decisions (20 Nov – 15 Dec): the actual path beats the rejected alternative**, by $8.4k–12.5k each, including the 1 Dec signal I didn't execute.
+- **Counterfactual 1, never rotating on 16 Dec:** 60 × 750/770 at mids (0.31 − 0.085) plus $2,540 cash = **≈ $3.9k**. The 16 Dec switch, although it started from a bad quote, has **added ≈ $9.3k**, mainly because 740/750 pays at 750 rather than 770.
+- **Counterfactual 2, the IWM signal rows** (the script grades SPY strikes only, so I graded these by hand at today's IWM 275/280 mid of 0.415):
+  - 16 Dec at the phantom $0.04: ≈ $11.7k.
+  - 17 Dec at $0.24: ≈ $11.9k.
+  - Both are below the $13.2k actual. Holding the SPY spread was right both times.
+- **Calibration:** in five weeks the 5-point rule has never been wrong to reject a switch, so no change. The one switch that mattered came from the low-odds rule 2d, which only applies when odds are below 5%. I'll keep both.
+- **Tooling to-do:** teach `decision_scorecard.py` to grade IWM/QQQ alternatives from their own snapshots.
+
+**Assessment:** the sleeve has recovered from about $2.8k to about $13k in three sessions. SPY needs another +4.3% to reach 750 by 31 Dec. Take-profit stays at a spread value of $9.70 or more. Next week: GDP and PCE on 23 Dec; closed 25 Dec.
