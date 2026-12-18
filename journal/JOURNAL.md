@@ -1070,3 +1070,27 @@ Rules for this account:
 **Decision: HOLD.** Nothing placed.
 
 **Assessment:** yesterday's switch to 740/750 is paying off. The spread is up about 4× from its $0.14 entry, and the odds of reaching the goal are up from about 1–3% to 4–11%. SPY needs another +5.3% to reach 750. Take-profit is at a spread of $9.70 or more.
+
+## 2026-12-18 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 120 × 740C, short 120 × 750C (31 Dec). No open orders.
+
+**17 Dec recap:** SPY closed **719.14** (**+3.3%**), its second strong day; QQQ 667.39 (+4.5%); IWM 264.92 (+2.5%). VIX 23.8 (16 Dec, the latest available).
+- The spread closed with marks of about **$1.00** (740C 1.40, 750C 0.40). The sleeve was ≈ **$13.1k** at the close (account equity $63,139), its best level since early December.
+
+**Overnight / pre-market:** futures are slipping after **Micron's** weaker sales outlook, which cooled the AI rally; Nike also fell after results.
+- Pre-market option quotes are wide: 740C 1.10 / 1.30, 750C 0.38 / 0.50. Mid ≈ **$0.76**; natural ≈ $0.60. The sleeve is ≈ **$8.4–10.3k** on these quotes; Alpaca marks it at $59.7k equity, i.e. ≈ $9.7k.
+
+**Calendar:** Michigan sentiment survey today (10:00 am). Next week has **GDP and PCE on 23 Dec** (high importance) and Christmas on 25 Dec, when the market is closed.
+
+**Odds of SPY ≥ 750 by 31 Dec** (9 trading days): from about 716 (+4.7%), lognormal 8.6% at 18% volatility, 12.1% at 21%, 15.3% at 24%. From 719 they are 10.8% / 14.5% / 17.7%.
+
+### Today's plan (for the 11:15 pm SGT check; Friday, so it includes the weekly scorecard)
+- Confirm the `PA` account; save SPY/QQQ/IWM snapshots with strikes to 770 / 700 / 290; run `rotation_check.py`. The 5-point rule applies, since holding's lognormal-18% odds are above 5%.
+- **Hold by default.** The 740/750 is now the right structure; a switch needs +5 points on both models.
+- **Triggers:**
+  - SPY 720–735: at this level a nearer, wider spread such as 730/750 can beat holding. Check the test's output closely; act only on ROTATE with a confirming re-quote (rule 2e).
+  - SPY ≥ 745: start working the take-profit (spread ≥ $9.70, sleeve ≥ $117k). Before then, consider a partial lock-in only if the odds math favours it.
+  - SPY ≤ 700: holding's odds fall back under 5%; rule 2d applies.
+- **Weekly scorecard:** run `python3 sim/decision_scorecard.py` on tonight's snapshot and journal the grades. Fix the scorecard so it understands the 16 Dec rotation (it assumes the original 750/770 path) if needed.
+- **31 Dec window:** if in the money but below max on the last day, close before the bell.
