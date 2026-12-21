@@ -1144,3 +1144,22 @@ Rules for this account:
   - SPY ≤ 715: the odds drop toward 7%. Re-run, but expect hold.
 - **31 Dec window:** if in the money but below max on the last day, close before the bell. Dates: 24 Dec probably closes early (1 pm US Eastern), after our check; 25 Dec is closed.
 - **Phase 2 plan:** still owed. Draft it this week regardless of how Phase 1 ends.
+
+## 2026-12-21 — Main check (11:15 pm SGT / 10:15 am US Eastern): hold
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 120 × 740C, short 120 × 750C. No open orders.
+
+**Snapshot (15:15 UTC):** SPY **730.33** (+0.4%); QQQ 674.9 (−0.4%); IWM 266.5.
+- 740C 2.56 / 2.62, 750C 0.57 / 0.59. The spread exits at **$1.97** at the natural price; marked at $1.97.
+- Sleeve ≈ **$24.8k** (account equity $74,779; **−50%**). 8 trading days left, including today.
+
+**Rotation test** (`2026-12-21_1515Z*`): fair ceiling 20.7%.
+- **Hold:** bootstrap **17.5%**, lognormal-18% **20.4%**, lognormal-21% **23.9%**. Holding is now essentially at the fair ceiling, so the bet is efficient.
+- **Best alternatives:**
+  - **IWM 270/275 × 234:** 20.6% / 23.9%, so **+3.1 / +3.5 points**: fails.
+  - **QQQ 695/700 × 225:** 18.1% / 25.5%, so +0.6 / +5.1 points. It passes only on lognormal-18%, so it fails; the bootstrap doesn't agree.
+- The quote filter excluded SPY 765 and 775, QQQ 670 and 710, and IWM 285 and 290.
+
+**Decision: HOLD.** Nothing placed.
+
+**Assessment:** SPY needs +2.7% more, to 750, by 31 Dec. GDP and PCE on 23 Dec are the next big tests. Take-profit at a spread of $9.70 or more.
