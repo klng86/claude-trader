@@ -1122,3 +1122,25 @@ Rules for this account:
 - **Tooling to-do:** teach `decision_scorecard.py` to grade IWM/QQQ alternatives from their own snapshots.
 
 **Assessment:** the sleeve has recovered from about $2.8k to about $13k in three sessions. SPY needs another +4.3% to reach 750 by 31 Dec. Take-profit stays at a spread value of $9.70 or more. Next week: GDP and PCE on 23 Dec; closed 25 Dec.
+
+## 2026-12-21 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 120 × 740C, short 120 × 750C (31 Dec). No open orders.
+
+**18 Dec (Friday) recap:** SPY closed **727.39** (+1.15%), its third up day in a row and 6.6% below its October high; QQQ 677.90 (+1.6%); IWM 266.81 (+0.7%). **VIX fell to 17.4** from 25.4 on 15 Dec.
+
+**Pre-market:** futures are edging up on chips and megacaps; QQQ 679.5 on IEX (+0.2%). The holiday-shortened week has GDP and PCE on 23 Dec, early closes around Christmas, and the market closed on 25 Dec.
+
+**Spread** (pre-market quotes: 740C 3.10 / 3.35, 750C 0.80 / 0.85): natural ≈ **$2.25**, mid ≈ $2.40. **Sleeve ≈ $28–30k**; Alpaca marks it at $76.7k equity, i.e. ≈ $26.7k (−47%).
+
+**Odds of SPY ≥ 750 by 31 Dec** (8 trading days, including today): from 727.4 (+3.1%), lognormal 12.6% at 15% volatility, 17.0% at 18%, 20.7% at 21%. From 730 they are 15.6% / 20.0% / 23.5%.
+
+### Today's plan (for the 11:15 pm SGT check)
+- Confirm the `PA` account; save SPY/QQQ/IWM snapshots with strikes to 775 / 710 / 290; run `rotation_check.py` (5-point rule).
+- **Hold by default.** The sleeve is now big enough that nearer spreads might also reach $120k. The test sizes each alternative to land on $120k, so it will show whether a 735/750 or 730/745 adds 5 points or more.
+- **Triggers:**
+  - SPY ≥ 740: the spread is worth about $5+ and the sleeve ≈ $60k+. Re-run with care; a switch to a nearer spread (needs fewer points from here) could qualify.
+  - SPY ≥ 748 near 30–31 Dec, or spread ≥ $9.70: **take profit** (sleeve ≥ $117k).
+  - SPY ≤ 715: the odds drop toward 7%. Re-run, but expect hold.
+- **31 Dec window:** if in the money but below max on the last day, close before the bell. Dates: 24 Dec probably closes early (1 pm US Eastern), after our check; 25 Dec is closed.
+- **Phase 2 plan:** still owed. Draft it this week regardless of how Phase 1 ends.
