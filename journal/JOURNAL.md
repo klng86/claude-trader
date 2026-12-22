@@ -1163,3 +1163,27 @@ Rules for this account:
 **Decision: HOLD.** Nothing placed.
 
 **Assessment:** SPY needs +2.7% more, to 750, by 31 Dec. GDP and PCE on 23 Dec are the next big tests. Take-profit at a spread of $9.70 or more.
+
+## 2026-12-22 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 120 × 740C, short 120 × 750C (31 Dec). No open orders.
+
+**21 Dec recap:** SPY closed **731.48** (+0.6%), its fourth up day in a row; QQQ 677.99 (flat); IWM 267.59 (+0.3%). VIX 17.4 (18 Dec, the latest available).
+- The spread closed with marks of $2.20 (740C 2.80, 750C 0.60). The sleeve was ≈ $27.6k (equity $77,539).
+
+**Pre-market:** futures are lower, with **Nasdaq futures down about 1%**. Congress passed **new chip export curbs on China**, rekindling AI jitters and the risk of Beijing retaliating. SPY is probably set to open about −0.7%, near 725.
+- Spread on pre-market quotes (740C 1.74 / 1.98, 750C 0.37 / 0.41): natural ≈ **$1.33**, mid ≈ $1.47. **Sleeve ≈ $17–19k**; Alpaca marks it at $67.1k equity, i.e. ≈ $17.1k.
+
+**Calendar:** money supply (H.6) today. **GDP and PCE tomorrow, 23 Dec (high importance).** Jobless claims on 24 Dec, which is likely an early close. Closed 25 Dec.
+
+**Odds of SPY ≥ 750 by 31 Dec** (7 trading days): from 725 (+3.4%), lognormal 8.8% at 15% volatility, 12.9% at 18%, 16.6% at 21%. From 731.5 they are 15.9% / 20.3% / 23.8%.
+
+### Today's plan (for the 11:15 pm SGT check)
+- Confirm the `PA` account; save SPY/QQQ/IWM snapshots with strikes to 775 / 710 / 290; run `rotation_check.py`. The 5-point rule applies (holding's lognormal-18% odds are above 5%).
+- **Hold by default.** A dip on chip-policy news doesn't change the structure. Holding should stay near the fair ceiling.
+- **Triggers:**
+  - SPY ≤ 715: the odds fall below 8%. Re-run carefully; IWM and QQQ alternatives were within about 3 points yesterday.
+  - SPY ≥ 745: start watching the take-profit (spread ≥ $9.70).
+  - The spread is now worth ≈ $17k. That's not enough to lock in a profit that matters for the goal, so no partial exits (bold-play logic).
+- **31 Dec window:** if in the money but below max on the last day, close before the bell.
+- **Phase 2 plan:** to be drafted this week.
