@@ -1187,3 +1187,21 @@ Rules for this account:
   - The spread is now worth ≈ $17k. That's not enough to lock in a profit that matters for the goal, so no partial exits (bold-play logic).
 - **31 Dec window:** if in the money but below max on the last day, close before the bell.
 - **Phase 2 plan:** to be drafted this week.
+
+## 2026-12-22 — Main check (11:15 pm SGT / 10:15 am US Eastern): hold
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 120 × 740C, short 120 × 750C. No open orders.
+
+**Snapshot (15:15 UTC):** SPY **727.4** (−0.6%, on the chip export curbs); QQQ 666.95 (−1.6%); IWM 266.4 (−0.4%).
+- 740C 1.41 / 1.44, 750C 0.29 / 0.31. The spread exits at **$1.10** at the natural price; marked at $1.20.
+- Sleeve ≈ **$14.4k** at the natural price, ≈ $14.5k at marks (account equity $65,539; **−71%**). 7 trading days left, including today.
+
+**Rotation test** (`2026-12-22_1515Z*`): fair ceiling 12.0%.
+- **Hold:** bootstrap **12.3%**, lognormal-18% **15.4%**, lognormal-21% **19.1%**.
+- **Best, QQQ 690/695 × 237 at $0.54:** bootstrap 12.4%, lognormal-18% 21.3%, so **+0.1 / +5.9 points**: fails.
+  - Only the volatility-scaled lognormal model favours it. That model's known bias (rule 2c) inflates higher-volatility funds after a sell-off, and the bootstrap sees no edge.
+- The quote filter excluded SPY 725 and 775, QQQ 710, and IWM 285 and 290.
+
+**Decision: HOLD.** Nothing placed.
+
+**Assessment:** the sleeve is back from ≈ $28k to ≈ $14k on one chip-policy day. That's expected for a near-expiry spread: the 740/750 makes or loses about $2.5k per SPY point near 735. SPY needs +3.1% to reach 750. GDP and PCE tomorrow are the next catalyst.
