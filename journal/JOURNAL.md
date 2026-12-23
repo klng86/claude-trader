@@ -1205,3 +1205,27 @@ Rules for this account:
 **Decision: HOLD.** Nothing placed.
 
 **Assessment:** the sleeve is back from ≈ $28k to ≈ $14k on one chip-policy day. That's expected for a near-expiry spread: the 740/750 makes or loses about $2.5k per SPY point near 735. SPY needs +3.1% to reach 750. GDP and PCE tomorrow are the next catalyst.
+
+## 2026-12-23 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 120 × 740C, short 120 × 750C (31 Dec). No open orders.
+
+**22 Dec recap:** SPY closed **728.70** (−0.4%, after chip export curbs); QQQ 669.19 (−1.3%); IWM 265.58 (−0.8%). VIX 17.0 (21 Dec).
+- The spread closed with marks of $1.33 (740C 1.60, 750C 0.27). The sleeve was ≈ $17.1k (equity $67,099).
+
+**Today:** **November PCE inflation and GDP** at 8:30 am US Eastern. These were released around now; the expected result is core PCE edging lower, leaving the Fed's hawkish outlook intact. S&P futures were roughly flat (+0.1%) before the release.
+- Pre-market quotes: 740C 1.64 / 1.83, 750C 0.22 / 0.26. Natural ≈ **$1.38**, mid ≈ $1.50. **Sleeve ≈ $17.7–19.2k** (−63% to −65%).
+- 24 Dec probably closes early (1 pm US Eastern); 25 Dec is closed. **6 trading days left, including today.**
+
+**Odds of SPY ≥ 750 by 31 Dec** from 728.7 (+2.9%): lognormal **10.7%** at 15% volatility, **15.0%** at 18%, **18.7%** at 21%.
+
+### Today's plan (for the 11:15 pm SGT check)
+- Confirm the `PA` account; save SPY/QQQ/IWM snapshots with strikes to 775 / 710 / 290; run `rotation_check.py` (5-point rule).
+- **Hold by default.** The PCE reaction decides the day: a soft print favours the rally; a hot one hurts.
+- **Triggers:**
+  - SPY ≥ 740: the spread is worth about $5; watch the take-profit path.
+  - SPY ≤ 715: re-run carefully. Yesterday QQQ was +5.9 points on lognormal-18% but the bootstrap disagreed.
+  - Spread ≥ $9.70: take profit.
+- **31 Dec window:** if in the money but below max on the last day, close before the bell.
+- **Tomorrow, 24 Dec:** the check at 11:15 pm SGT is 10:15 am US Eastern, before the probable 1 pm early close. Run it normally.
+- **Phase 2 plan:** draft it tomorrow, so it's ready whatever happens on 31 Dec.
