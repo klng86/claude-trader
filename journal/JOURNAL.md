@@ -1229,3 +1229,21 @@ Rules for this account:
 - **31 Dec window:** if in the money but below max on the last day, close before the bell.
 - **Tomorrow, 24 Dec:** the check at 11:15 pm SGT is 10:15 am US Eastern, before the probable 1 pm early close. Run it normally.
 - **Phase 2 plan:** draft it tomorrow, so it's ready whatever happens on 31 Dec.
+
+## 2026-12-23 — Main check (11:15 pm SGT / 10:15 am US Eastern), after PCE and GDP: hold
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 120 × 740C, short 120 × 750C. No open orders.
+
+**Snapshot (15:15 UTC):** SPY **729.9** (+0.2% after PCE and GDP; a muted reaction); QQQ 672.1 (+0.4%); IWM 265.2 (−0.2%).
+- 740C 1.52 / 1.56, 750C 0.26 / 0.27. The spread exits at **$1.25** at the natural price; marked at $1.28.
+- Sleeve ≈ **$16.2k** (account equity $66,499; **−68%**). 6 trading days left, including today.
+
+**Rotation test** (`2026-12-23_1515Z*`): fair ceiling 13.5%.
+- **Hold:** bootstrap **13.9%**, lognormal-18% **16.4%**, lognormal-21% **20.1%**.
+- **Best, QQQ 690/695 × 240 at $0.67:** 15.8% / 24.3%, so **+1.9 / +7.9 points**: fails, because the bootstrap gain is below 5.
+  - This is the second day running that QQQ wins only on the volatility-scaled lognormal model (rule 2c bias).
+- The quote filter excluded SPY 765 and 770, QQQ 710, and IWM 285.
+
+**Decision: HOLD.** Nothing placed.
+
+**Assessment:** SPY needs +2.8% to reach 750 in 6 sessions; the holiday-thin tape could go either way. Take-profit at a spread of $9.70 or more. Tomorrow's check runs before the probable 1 pm US Eastern early close.
