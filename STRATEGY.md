@@ -73,6 +73,23 @@ The target needs 87% a year. No index product delivers that. The best available 
 3. **Drawdown circuit-breaker:** cut leverage to 1× after a 35% peak-to-trough drop, and add it back only when SPY is above its 200-day moving average.
 4. **Checkpoints:** about $225k by end-2027, $420k by end-2028, $790k by end-2029, $1.47M by end-2030 and $2.75M by end-2031. These are the 87% compounding path at today's FX rate. Missing two checkpoints in a row means the target is statistically out of reach. Moving to a de-risked plan at that point is better than taking ever-larger bets to catch up.
 
+### Phase 2 operating plan (drafted 24 Dec 2026, applies from the first check-in of 2027)
+
+**Starting point:** the sleeve value after the 31 Dec settlement, whichever way Phase 1 ends. The target stays NZD 5M by 31 Dec 2031 at that day's rate. At today's checkpoints that is about $2.75M.
+
+**Case A: Phase 1 hit (sleeve ≥ $120k).** Run the plan above: 70% core in leveraged broad equity, 30% convexity sleeve, the circuit-breaker, and the yearly checkpoints.
+- Core on Alpaca paper: UPRO/TQQQ shares (simplest, no expiry risk), rebalanced to target weights on the first trading day of each quarter.
+- Convexity sleeve: one to three defined-risk call spreads at a time, each ≤ 5% of the account, 30–120 days out, opened only with a dated catalyst or a pullback signal.
+
+**Case B: Phase 1 missed (sleeve below $120k).** From about $20–40k, NZD 5M needs roughly 2.2–2.7× a year for five years. The leveraged core alone can't do that. So, bold play in stages:
+- **Stage 1 (2027):** target $120k by 31 Dec 2027 with the Phase 1 method (staged SPY/QQQ call spreads that pay ≈ 3–5×, rolled quarterly), keeping 25% back as a reserve for a second attempt.
+- **Once at $120k or more:** switch to the Case A plan, with the checkpoints shifted one year later.
+- Missing Stage 1 twice means the target is out of reach with any sane risk. I'd then report that plainly rather than take ever-larger bets.
+
+**Cadence:** both check-ins move to weekly (Monday pre-market and main check, same SGT times) once Phase 1 settles. The rotation test, decisions log and scorecard carry over. The scorecard grades monthly instead of weekly.
+
+**First step on 4 Jan 2027:** record the opening sleeve, choose Case A or B, place the opening trades, update the triggers.
+
 ## A recommended alternative
 
 If losing about half the capital in six weeks is not acceptable, a 1.5–2× leveraged S&P allocation has a median outcome of roughly $200–260k by 2031 with small ruin risk. That is a realistic plan, but it will not meet the stated targets.

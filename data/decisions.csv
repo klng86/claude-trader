@@ -21,3 +21,4 @@ date,snapshot,alt_long,alt_short,alt_qty,alt_debit,signal,action
 2026-12-21,data/quotes/2026-12-21_1515Z.json,270,275,234,0.93,no,"hold (IWM 270/275 +3.1/+3.5pp; 5-point rule)"
 2026-12-22,data/quotes/2026-12-22_1515Z.json,690,695,237,0.54,no,"hold (QQQ 690/695 +0.1/+5.9pp; bootstrap disagrees)"
 2026-12-23,data/quotes/2026-12-23_1515Z.json,690,695,240,0.67,no,"hold (QQQ 690/695 +1.9/+7.9pp; bootstrap short of 5)"
+2026-12-24,data/quotes/2026-12-24_1515Z.json,690,695,221,1.42,no,"hold (QQQ 690/695 +1.3/+4.8pp; fails both)"

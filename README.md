@@ -9,14 +9,15 @@ A trading log and research repo for one goal: grow a **$50,000 USD** base portfo
 
 > ⚠️ **Paper trading only, on Alpaca.** No orders are placed, changed or cancelled on Interactive Brokers (IBKR) or any live-money account. The Alpaca paper account holds $100,000; the plan trades only a $50,000 sleeve of it.
 
-## Status (updated 23 Dec 2026, 11:15 pm SGT)
+## Status (updated 24 Dec 2026, 11:15 pm SGT)
 
 - **Phase 1 position: OPEN ✅ (rotated 16 Dec)**
   - Long **120 × SPY 31-Dec-2026 740/750** bull call spreads, filled at **$0.14** ($1,680). **$1,160** of the sleeve is in cash.
   - Replaced 60 × 750/770 (opened 17 Nov at $7.91), which was closed for a $0.05 credit (+$300).
 - **Payoff:** if SPY ≥ 750 on 31 Dec (+8.4% from 691.8), the sleeve is worth **$121,160**.
   - Breakeven: SPY 740.14. Maximum loss: $1,680.
-  - **23 Dec (after PCE and GDP):** SPY 729.9. The spread exits at $1.25 at the natural price, so the sleeve is ≈ **$16.2k (−68%)**. Odds of reaching the goal: **14–20%** (fair ceiling 13.5%). The rotation test says **hold** (QQQ 690/695 adds +7.9 points on lognormal but only +1.9 on the bootstrap).
+  - **24 Dec (Christmas Eve half-day):** SPY **739.9**, at the long strike. The spread exits at $3.32 at the natural price, so the sleeve is ≈ **$41.0k (−18%)**. Odds of reaching the goal: **29–32%** (fair ceiling 34.2%). The rotation test says **hold**. The weekly scorecard says holding beat every past alternative; no recalibration.
+  - **Phase 2 operating plan** drafted in `STRATEGY.md` (Case A: hit; Case B: missed).
 - **Weekly scorecard (18 Dec):** in all 16 graded decisions the actual path beat the rejected alternative. The 16 Dec switch to 740/750 has added about $9.3k compared with keeping 750/770. No change to the rules.
 - **16 Dec main check:** the rotation began on a false signal caused by a bad IWM quote. The IWM order never filled. I re-ran the search on fresh quotes and moved into the better SPY spread. A new automatic quote-sanity filter (rule 2e) now rejects that kind of quote. Details are in the [journal](journal/JOURNAL.md).
 - **15 Dec main check (new low-odds rule 2d):** SPY 694.1. Sleeve **≈ $2.8k (−94%)**. Odds of reaching the goal: under 1.5%.

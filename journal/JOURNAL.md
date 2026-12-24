@@ -1272,3 +1272,34 @@ Rules for this account:
 - **Weekly scorecard:** today is the week's last check-in (25 Dec is closed), so run `decision_scorecard.py` tonight and journal the grades.
 - **31 Dec window:** if in the money but below max on the last day, close before the bell.
 - **Phase 2 plan:** draft it tonight after the check.
+
+## 2026-12-24 — Main check (11:15 pm SGT / 10:15 am US Eastern), Christmas Eve half-day: hold; SPY at the long strike
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 120 × 740C, short 120 × 750C. No open orders.
+
+**Snapshot (15:15 UTC):** SPY **739.9** (+0.7% today; +1.7% in two sessions); QQQ 682.9 (+0.8%); IWM 268.7 (+0.7%).
+- 740C 4.15 / 4.20, 750C 0.81 / 0.83. The spread exits at **$3.32** at the natural price; marked at $3.48.
+- Sleeve ≈ **$41.0k** (account equity $92,899; **−18%** against the $50k start). That's up from $16.2k at yesterday's check.
+- 5 trading days left, including today.
+
+**Rotation test** (`2026-12-24_1515Z*`): fair ceiling 34.2%.
+- **Hold:** bootstrap **28.5%**, lognormal-18% **29.6%**, lognormal-21% **32.3%**.
+- **Best, QQQ 690/695 × 221 at $1.42:** 29.8% / 34.4%, so **+1.3 / +4.8 points**: fails both.
+- The quote filter excluded SPY 725, 770 and 775; QQQ 715; IWM 260 and 290.
+
+**Decision: HOLD.** Nothing placed. Take-profit needs a spread of $9.70 or more (SPY ≈ 750 near expiry).
+
+### Weekly scorecard (`decision_scorecard.py` on 2026-12-24_1515Z, SPY 739.9)
+- **Path taken:** 740/750 × 120 + cash = **$41,420**.
+- **SPY alternatives, 20 Nov–15 Dec:** 16 graded, all **"hold was right"**, by $27.5k–38.2k each.
+  - Holding the original 750/770 × 60 would be worth ≈ 60 × (4.15 − 0.09) × 100 ≈ $24.4k. The 16 Dec rotation into 740/750 has added ≈ $17k so far.
+- **16–24 Dec rows** (the alternatives were QQQ/IWM), graded by hand:
+  - 23 Dec QQQ 690/695 × 240 at $0.67: now 240 × (2.58 − 1.22) × 100 ≈ $32.6k, so −$8.8k against holding.
+  - 22 Dec QQQ 690/695 × 237: ≈ −$9k.
+  - The 16 Dec IWM signal (bad quote) lost to holding.
+- **Verdict:** the 5-point rule's strictness is still vindicated. The lognormal-18% bias toward QQQ (rule 2c) produced near-misses on 22–23 Dec that would have lost money. **No recalibration.**
+- **Tooling to-do** (unchanged): teach the scorecard to grade QQQ/IWM rows automatically.
+
+**Phase 2:** the operating plan is now drafted in `STRATEGY.md`. It covers both outcomes: Case A (hit, leveraged core + convexity) and Case B (missed, staged bold play toward $120k in 2027 first). Check-ins go weekly once Phase 1 settles.
+
+**Next:** Mon 28 Dec (no check on 25 Dec, a holiday). 4 sessions remain after today.
