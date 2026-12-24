@@ -1247,3 +1247,28 @@ Rules for this account:
 **Decision: HOLD.** Nothing placed.
 
 **Assessment:** SPY needs +2.8% to reach 750 in 6 sessions; the holiday-thin tape could go either way. Take-profit at a spread of $9.70 or more. Tomorrow's check runs before the probable 1 pm US Eastern early close.
+
+## 2026-12-24 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern), Christmas Eve
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 120 × 740C, short 120 × 750C (31 Dec). No open orders.
+
+**23 Dec recap:** November PCE came in **hotter than expected**, but stocks rallied anyway.
+- SPY closed **734.44** (+0.8%); QQQ 677.26 (+1.2%); IWM 266.77 (+0.4%).
+- The spread closed with marks of $2.29 (740C 2.79, 750C 0.50). The sleeve was ≈ $28.6k (equity $78,619).
+
+**Today:** half-day session; US stocks close at **1 pm US Eastern** (2 am SGT). Christmas Day (25 Dec) is closed. QQQ is trading 679.1 pre-market (+0.3%); futures are firmer.
+- Pre-market quotes: 740C 2.82 / 3.05, 750C 0.38 / 0.47. Natural ≈ **$2.35**, mid ≈ $2.51.
+- **Sleeve ≈ $29.4–31.3k** (−37% to −41%). **5 trading days left**, including today (24, 28, 29, 30 and 31 Dec).
+
+**Odds of SPY ≥ 750 by 31 Dec** from 734.44 (+2.1%): lognormal **16.1%** at 15% volatility, **20.4%** at 18%, **23.9%** at 21%. From 736: 18.6%, 22.9%, 26.2%.
+
+### Today's plan (for the 11:15 pm SGT check, 10:15 am US Eastern, before the 1 pm close)
+- Confirm the `PA` account; save SPY/QQQ/IWM snapshots with strikes to 775 / 715 / 290; run `rotation_check.py` (5-point rule).
+- **Hold by default.** The position is gaining as SPY approaches the long strike.
+- **Triggers:**
+  - SPY ≥ 740: the spread is worth about $5–6, and the sleeve about $60–70k.
+  - SPY ≤ 725: re-run the rotation test carefully.
+  - Spread ≥ $9.70: take profit (needs SPY near 750 with little time value left).
+- **Weekly scorecard:** today is the week's last check-in (25 Dec is closed), so run `decision_scorecard.py` tonight and journal the grades.
+- **31 Dec window:** if in the money but below max on the last day, close before the bell.
+- **Phase 2 plan:** draft it tonight after the check.
