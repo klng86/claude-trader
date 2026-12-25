@@ -1306,3 +1306,6 @@ Rules for this account:
 
 ## 2026-12-25 — Pre-market: market holiday (Christmas)
 Market closed. PA3U4098Z (paper) confirmed; positions unchanged at 120 × 740/750. Marks are $3.29 (740C 3.86, 750C 0.57), equity $90,619. No check today; next check is Mon 28 Dec.
+
+## 2026-12-25 — Main check: market holiday (Christmas)
+Market closed, so no trade is possible. The position is unchanged (confirmed at 13:40 UTC on PA3U4098Z). Decision: hold by default. No row was added to decisions.csv (no quotes). Next check is Mon 28 Dec, with 4 sessions left.
