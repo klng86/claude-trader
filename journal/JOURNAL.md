@@ -1303,3 +1303,6 @@ Rules for this account:
 **Phase 2:** the operating plan is now drafted in `STRATEGY.md`. It covers both outcomes: Case A (hit, leveraged core + convexity) and Case B (missed, staged bold play toward $120k in 2027 first). Check-ins go weekly once Phase 1 settles.
 
 **Next:** Mon 28 Dec (no check on 25 Dec, a holiday). 4 sessions remain after today.
+
+## 2026-12-25 — Pre-market: market holiday (Christmas)
+Market closed. PA3U4098Z (paper) confirmed; positions unchanged at 120 × 740/750. Marks are $3.29 (740C 3.86, 750C 0.57), equity $90,619. No check today; next check is Mon 28 Dec.
