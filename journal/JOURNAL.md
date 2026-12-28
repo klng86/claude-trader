@@ -1338,3 +1338,47 @@ Market closed, so no trade is possible. The position is unchanged (confirmed at 
   - Spread ≥ $9.70: take profit.
 - **31 Dec window:** if in the money but below max on the last day, close before the bell.
   - Plan the 30 Dec check to stage the exit. On 31 Dec, the 11:15 pm SGT check is 10:15 am US Eastern. If the spread is ≥ $9.70 by then, close; if SPY is between 740 and 750, close before the bell (rule 1 / 31-Dec rule).
+
+## 2026-12-28 — Main check (11:15 pm SGT / 10:15 am US Eastern): **ROTATED** SPY 740/750 → **QQQ 685/690**
+
+**Account:** PA3U4098Z (paper) confirmed before each order.
+
+**Snapshot (15:15 UTC):** SPY **737.5** (−0.4%; futures were weak after US strikes on Cuba and looming chip curbs); QQQ 676.8 (−0.6%); IWM 268.0.
+- 740C 2.55 / 2.56, 750C 0.26 / 0.27. The spread exits at $2.28 at the natural price, so the sleeve is ≈ $28.5k. 4 trading days left.
+
+**Rotation test** (`2026-12-28_1515Z*`): fair ceiling 23.8%.
+- **Hold SPY 740/750:** bootstrap 19.6%, lognormal-18% 22.9%, lognormal-21% 26.3%.
+- **QQQ 685/690 × 229 at $0.99:** 25.1% / 31.1% / 33.6%, so **+5.5 / +8.2 points → ROTATE** (rule 2, both models ≥ 5).
+
+**Rule 2e checks before acting:**
+- Re-quoted at 15:16 UTC and re-ran the test (`2026-12-28_1516Z*`). **QQQ 685/690 at $1.00:** 25.7% / 31.4% against holding's 20.0% / 23.3%, so **+5.7 / +8.1 points: confirmed.** Debit within 1% of the snapshot.
+- Quote sanity: 685 and 690 are consistent with their neighbours (680 and 695). The filter dropped QQQ 705–715 and SPY 720/765/775, which are irrelevant to the trade.
+- **Independent check from market prices** (not the models): digital odds from the call price slope.
+  - P(SPY ≥ 750) ≈ (C745 − C755)/10 ≈ **7.9%**.
+  - P(QQQ ≥ 690) ≈ (C685 − C695)/10 ≈ **13.3%**.
+  - The market also favours QQQ, by ≈ +5.4 points. Both models overstate the absolute odds, but all three lenses agree on the direction. QQQ needs +2.0% in 4 days against SPY's +1.7%, with higher volatility, and the spread pays 5× against 4.4×.
+
+**Execution (rule 2a: close, confirm, open from proceeds):**
+1. **Closed 120 × SPY 740/750:** filled **$2.15 credit** at 15:19:41 UTC (740C sold at 2.42, 750C bought at 0.27), so **+$25,800**.
+   - The mleg order rested at $2.28, $2.26 and $2.21 while SPY slipped; I re-quoted before each change and it filled at a $2.10 limit.
+   - Sleeve cash = $25,800 + $1,160 = **$26,960**. No orphan legs.
+2. **Opened QQQ 685/690:** the mleg order would **not fill** even at $1.03 to $1.08, which was 10–20% through a natural price of $0.88–0.93.
+   - I re-quoted each time and the quotes were sane, so this was a paper-engine mleg issue (same as the 16 Dec IWM order), not a bad quote.
+   - Cancelled it and **legged in, long first:** bought **235 × QQQ 261231 685C at $1.26** (15:24:2x UTC), then sold **235 × 690C at $0.48** (15:24:5x UTC).
+   - **Net debit $0.78** × 235 = **$18,330**.
+
+**New position:** long 235 × QQQ 31-Dec-26 685/690 call spreads + ≈ **$8,618** sleeve cash.
+- **If QQQ ≥ 690 at expiry, the sleeve = 235 × $500 + $8,618 = $126,118 ≥ $120k ✔.**
+- If QQQ ≤ 685, the sleeve keeps **$8,618**, a much bigger loss floor than the old $1,160.
+- Odds of QQQ ≥ 690 from 676.75: lognormal 19.6% / 23.2% / 26.1% (18 / 21 / 24% volatility); market-implied ≈ 13%.
+- Account equity is $76,687; the rest of the account is untouched (cash outside the sleeve ≈ $49,962).
+- About $12 of regulatory fees.
+
+**Rule updates (STRATEGY.md):**
+- Rule 1 take-profit: the spread at **$4.61 or more** (sleeve ≥ $117k).
+- Rule 2a: added the **legging fallback** (long leg first, then the short leg straight away, sized for the worst-case debit).
+
+**Triggers for 29–31 Dec:**
+- Take profit at a spread of $4.61 or more (QQQ ≈ 690 with little time value left).
+- On 31 Dec, if QQQ is between 685 and 690 at the check, close before the bell.
+- The rotation test now compares other structures against **QQQ 685/690** as the holding.
