@@ -3,7 +3,8 @@ the best Dec-31 call spread, on the same or another underlying, sized so a win l
 
 Usage:
   python3 sim/rotation_check.py data/quotes/<SPY snapshot>.json [data/quotes/<QQQ or IWM snapshot>.json ...]
-Primary snapshot (current position, SPY): {"spot","days","cur":{long,short,qty,cash},"q":{strike:[bid,ask]}}
+Primary snapshot (current position): {"spot","days","cur":{long,short,qty,cash},"q":{strike:[bid,ask]}}
+  plus optional "underlying"/"returns" when the holding is not SPY (added 28 Dec, holding moved to QQQ).
 Extra snapshots add "underlying" and "returns" (CSV of daily closes), e.g. "QQQ", "data/qqq_daily.csv".
 Liquid $5 strikes only; fills at the natural price. Two models per underlying:
 block bootstrap of its own 2021-26 daily returns, and lognormal at 18%/21% vol scaled by
@@ -57,12 +58,13 @@ main = json.load(open(sys.argv[1]))
 cur, d = main["cur"], main["days"]
 q0 = {int(k): v for k, v in main["q"].items()}
 exit_cash = cur["cash"] + (cur["qty"] * 100 * (q0[cur["long"]][0] - q0[cur["short"]][1]) if cur["qty"] else 0)
-m0 = Model(main["spot"], d, spy_r)
+u0 = main.get("underlying", "SPY")
+m0 = Model(main["spot"], d, rets(main["returns"]) if "returns" in main else spy_r)
 hold = (m0.boot(cur["short"]), m0.ln(cur["short"], .18), m0.ln(cur["short"], .21)) if cur["qty"] else (0.0, 0.0, 0.0)
-print(f"SPY {main['spot']}  days {d}  exit value (natural) ${exit_cash:,.0f}  fair ceiling {exit_cash/GOAL:.1%}")
-print(f"HOLD SPY {cur['long']}/{cur['short']}: boot {hold[0]:.1%}  ln18 {hold[1]:.1%}  ln21 {hold[2]:.1%}")
+print(f"{u0} {main['spot']}  days {d}  exit value (natural) ${exit_cash:,.0f}  fair ceiling {exit_cash/GOAL:.1%}")
+print(f"HOLD {u0} {cur['long']}/{cur['short']}: boot {hold[0]:.1%}  ln18 {hold[1]:.1%}  ln21 {hold[2]:.1%}")
 
-books = [("SPY", main, m0)]
+books = [(u0, main, m0)]
 for path in sys.argv[2:]:
     s = json.load(open(path))
     books.append((s["underlying"], s, Model(s["spot"], d, rets(s["returns"]))))
