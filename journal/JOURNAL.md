@@ -1309,3 +1309,32 @@ Market closed. PA3U4098Z (paper) confirmed; positions unchanged at 120 × 740/75
 
 ## 2026-12-25 — Main check: market holiday (Christmas)
 Market closed, so no trade is possible. The position is unchanged (confirmed at 13:40 UTC on PA3U4098Z). Decision: hold by default. No row was added to decisions.csv (no quotes). Next check is Mon 28 Dec, with 4 sessions left.
+
+## 2026-12-28 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 120 × 740C, short 120 × 750C (31 Dec). No open orders.
+
+**24 Dec recap (half-day):** SPY closed **740.23** (+0.8%); QQQ 680.84 (+0.5%); IWM 268.07 (+0.5%).
+- The spread closed with marks of $3.32 (740C 3.89, 750C 0.57). The sleeve was ≈ $41k.
+
+**Weekend and today:** US stock futures are **lower** after **US strikes on Cuba** and looming chip curbs. QQQ is trading 675.4 pre-market (−0.8%); SPY implied ≈ 735–736 (−0.6%).
+- Pre-market quotes: 740C 2.43 / 2.61, 750C 0.26 / 0.31. Natural ≈ **$2.12**, mid ≈ $2.24.
+- **Sleeve ≈ $26.6–28.0k.** Account equity marks $76,819.
+- **4 trading days left** (28, 29, 30 and 31 Dec).
+- No tier-1 US data today. This week is light: jobless claims are probably on Wednesday because of the New Year holiday.
+
+**Odds of SPY ≥ 750 by 31 Dec:**
+| SPY | 15% vol | 18% vol | 21% vol |
+|---|---|---|---|
+| 740.23 (Thursday close) | 24.4% | 28.2% | 31.0% |
+| 735.5 (implied today) | 15.1% | 19.5% | 23.0% |
+
+### Today's plan (for the 11:15 pm SGT check)
+- Confirm the `PA` account; save SPY/QQQ/IWM snapshots with strikes to 775 / 715 / 290; run `rotation_check.py` (5-point rule).
+- **Hold by default.**
+- **Triggers:**
+  - The geopolitical gap is the risk. If SPY ≤ 725, re-run the rotation test carefully. Rule 3 (rescue rotation) is blocked because fewer than 8 trading days remain, so only rules 2 and 2d apply.
+  - SPY ≥ 745: the spread is worth about $5.5–6.5; watch the take-profit path.
+  - Spread ≥ $9.70: take profit.
+- **31 Dec window:** if in the money but below max on the last day, close before the bell.
+  - Plan the 30 Dec check to stage the exit. On 31 Dec, the 11:15 pm SGT check is 10:15 am US Eastern. If the spread is ≥ $9.70 by then, close; if SPY is between 740 and 750, close before the bell (rule 1 / 31-Dec rule).
