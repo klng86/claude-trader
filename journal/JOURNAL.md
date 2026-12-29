@@ -1411,3 +1411,28 @@ Market-implied, (C685 − C695)/10 on wide pre-market quotes: ≈ 10%. Re-check 
   - QQQ ≥ 688: the spread is worth about $3+; watch take-profit at a spread of **$4.61 or more** (sleeve ≥ $117k).
   - QQQ ≤ 670: the spread is nearly worthless (< $0.15); re-run rotation rule 2d carefully if hold's odds drop below 5%.
 - **31 Dec window:** the 11:15 pm SGT check (10:15 am US Eastern) is the last chance before the bell. If QQQ is between 685 and 690 then, close; if it's above 690 with the spread near max, take profit.
+
+## 2026-12-29 — Main check (11:15 pm SGT / 10:15 am US Eastern): hold QQQ 685/690
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 235 × 685C, short 235 × 690C. No open orders.
+
+**Snapshot (15:15 UTC):** **QQQ 678.35** (−0.05%); SPY 737.4 (−0.2%); IWM 266.9.
+- 685C 1.27 / 1.28, 690C 0.41 / 0.42. The spread exits at **$0.85** at the natural price.
+- Sleeve ≈ **$28.6k** (account equity $77,849). 3 trading days left, including today.
+
+**Rotation test** (`2026-12-29_1515Z*`, QQQ as the holding): fair ceiling 23.8%.
+- **Hold QQQ 685/690:** bootstrap **24.2%**, lognormal-18% **30.8%**, lognormal-21% **33.3%**.
+- The best alternative is the holding itself. SPY 740/750 scores 15.0% / 19.5% (−9 / −11 points); IWM 270/275 scores 8.8% / 13.3%.
+- **Decision: HOLD.** Nothing placed.
+
+**Market-implied odds:** P(QQQ ≥ 690) ≈ (C685 − C695)/10 ≈ **11.0%**; P(SPY ≥ 750) ≈ (C745 − C755)/10 ≈ **3.3%**.
+
+**Rotation so far:** had we kept SPY 740/750 × 120, the sleeve would be ≈ 120 × (1.73 − 0.07) × 100 + 1,160 ≈ $21.1k. That's **≈ +$7.5k** from the 28 Dec switch, and the market-implied odds are 3× better (11% against 3.3%).
+
+**Plan for 30–31 Dec:**
+- Take profit at a spread of $4.61 or more (QQQ ≳ 689–690 with little time value left).
+- **31 Dec, 10:15 am US Eastern** (last check before the bell):
+  - If QQQ is between 685 and 690, close (rule 1 / 31-Dec rule).
+  - If QQQ is ≥ 690 and the spread is ≥ $4.61, take profit.
+  - If QQQ is well below 685, the spreads expire worthless (no action needed; the sleeve keeps ≈ $8.6k).
+- **Expiry risk:** Alpaca auto-handles in-the-money options at expiry. Closing at the check removes pin risk around 685 and 690.
