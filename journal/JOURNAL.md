@@ -1382,3 +1382,32 @@ Market closed, so no trade is possible. The position is unchanged (confirmed at 
 - Take profit at a spread of $4.61 or more (QQQ ≈ 690 with little time value left).
 - On 31 Dec, if QQQ is between 685 and 690 at the check, close before the bell.
 - The rotation test now compares other structures against **QQQ 685/690** as the holding.
+
+## 2026-12-29 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 235 × QQQ 685C (avg $1.26), short 235 × 690C (avg $0.48), net $0.78. No open orders.
+- Sleeve cash ≈ $8,606 (account cash $58,578.88 minus the untouched ≈ $49,973 reserve; about $25 of fees in total).
+
+**28 Dec close:** SPY 738.58 (−0.2%); **QQQ 678.67** (−0.3%); IWM 267.21. The market recovered most of the Cuba and chip-curb gap during the session.
+- Spread marks at the close: $1.15 / $0.68 → **$0.47**.
+  - Alpaca's position marks are noisy; the account equity of $73,854 embeds these marks.
+- QQQ is trading 677.1 pre-market (−0.2%). Futures are subdued: Cuba strikes and AI chip curbs are still weighing.
+- Pre-market option quotes are wide: 685C 1.09 / 1.44, 690C 0.37 / 0.47. Natural ≈ $0.62, mid ≈ $0.85. **Sleeve ≈ $23.2–28.5k.**
+- **3 trading days left** (29, 30 and 31 Dec). No tier-1 US data today.
+
+**Odds of QQQ ≥ 690 by 31 Dec:**
+| QQQ | 18% vol | 21% vol | 24% vol |
+|---|---|---|---|
+| 678.67 (Monday close; needs +1.7%) | 20.0% | 23.5% | 26.4% |
+| 677.1 (pre-market; needs +1.9%) | 16.8% | 20.5% | 23.6% |
+
+Market-implied, (C685 − C695)/10 on wide pre-market quotes: ≈ 10%. Re-check on live quotes at the check.
+
+### Today's plan (for the 11:15 pm SGT check)
+- Confirm the `PA` account; save QQQ as the holding snapshot (`cur` 685/690 × 235, cash ≈ 8,606), with SPY and IWM as alternatives; run `rotation_check.py` (QQQ file first).
+- **Hold by default.** The 5-point rule applies.
+  - Switching costs about 2–4 cents per spread on 235 spreads plus the slippage seen yesterday, so a borderline signal should be re-checked on fresh quotes, as yesterday.
+- **Triggers:**
+  - QQQ ≥ 688: the spread is worth about $3+; watch take-profit at a spread of **$4.61 or more** (sleeve ≥ $117k).
+  - QQQ ≤ 670: the spread is nearly worthless (< $0.15); re-run rotation rule 2d carefully if hold's odds drop below 5%.
+- **31 Dec window:** the 11:15 pm SGT check (10:15 am US Eastern) is the last chance before the bell. If QQQ is between 685 and 690 then, close; if it's above 690 with the spread near max, take profit.
