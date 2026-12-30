@@ -1436,3 +1436,35 @@ Market-implied, (C685 − C695)/10 on wide pre-market quotes: ≈ 10%. Re-check 
   - If QQQ is ≥ 690 and the spread is ≥ $4.61, take profit.
   - If QQQ is well below 685, the spreads expire worthless (no action needed; the sleeve keeps ≈ $8.6k).
 - **Expiry risk:** Alpaca auto-handles in-the-money options at expiry. Closing at the check removes pin risk around 685 and 690.
+
+## 2026-12-30 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern)
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 235 × QQQ 685C, short 235 × 690C (31 Dec). No open orders.
+
+**29 Dec close:** **QQQ 674.72** (−0.6%; Nvidia and chip stocks dragged); SPY 736.27 (−0.3%); IWM 266.58.
+- Account equity at the close was $65,159, so the spread was marked at ≈ $0.28 (685C 0.41, 690C 0.13).
+
+**Today:** QQQ is trading **678.2 pre-market (+0.5%)**. Futures are mixed; **FOMC minutes at 2 pm US Eastern** (3 am SGT, after our check).
+- Pre-market quotes are wide: 685C 0.56 / 0.77, 690C 0.23 / 0.25. Natural ≈ **$0.31**, mid ≈ $0.42. **Sleeve ≈ $15.9–18.5k.**
+- **2 trading days left** (30 and 31 Dec).
+
+**Odds of QQQ ≥ 690 by 31 Dec:**
+| QQQ | 18% vol | 21% vol | 24% vol |
+|---|---|---|---|
+| 674.72 (close; needs +2.3%) | 8.1% | 11.6% | 14.7% |
+| 678.2 (pre-market; needs +1.7%) | 14.0% | 17.8% | 20.9% |
+
+Market-implied odds need live quotes; check them at 11:15 pm SGT.
+
+### Today's plan (for the 11:15 pm SGT check)
+- Confirm the `PA` account; save QQQ (holding) / SPY / IWM snapshots; run `rotation_check.py` (QQQ file first).
+  - Check rule 2d: if hold's lognormal-18% odds fall below 5%, switch if an alternative is ≥ 2× hold's odds and ≥ +1 point on both models.
+- **Hold by default.**
+- **Triggers:**
+  - QQQ ≥ 686: the spread is worth about $2+. Take profit only at a spread of **$4.61 or more** (unlikely before 31 Dec, given time value).
+  - QQQ ≤ 672: the spread is worth < $0.15; check rule 2d. A switch would be sized from ≈ $10–12k.
+- **Tomorrow (31 Dec), 10:15 am US Eastern:** the last check before the bell.
+  - If QQQ is between 685 and 690, close.
+  - If QQQ is ≥ 690 with the spread ≥ $4.61, take profit.
+  - If QQQ is ≥ 690 but the spread is still below $4.61 (time value), close anyway if it's ≥ ≈ $4.40, because the sleeve would be ≥ $112k. Otherwise hold to the bell only if QQQ is comfortably above 690 (≥ 692), accepting auto-exercise handling.
+- **Phase 2 setup** follows on 1–4 Jan (STRATEGY.md "Phase 2 operating plan": Case A or B).
