@@ -1468,3 +1468,33 @@ Market-implied odds need live quotes; check them at 11:15 pm SGT.
   - If QQQ is ≥ 690 with the spread ≥ $4.61, take profit.
   - If QQQ is ≥ 690 but the spread is still below $4.61 (time value), close anyway if it's ≥ ≈ $4.40, because the sleeve would be ≥ $112k. Otherwise hold to the bell only if QQQ is comfortably above 690 (≥ 692), accepting auto-exercise handling.
 - **Phase 2 setup** follows on 1–4 Jan (STRATEGY.md "Phase 2 operating plan": Case A or B).
+
+## 2026-12-30 — Main check (11:15 pm SGT / 10:15 am US Eastern): hold QQQ 685/690
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 235 × 685C, short 235 × 690C. No open orders.
+
+**Snapshot (15:15 UTC):** **QQQ 676.43** (+0.3% today, but it gave back most of the 678 pre-market gain); SPY 736.3; IWM 265.1 (−0.6%).
+- 685C 0.30 / 0.31, 690C 0.12 / 0.13. The spread exits at **$0.17** at the natural price.
+- Sleeve ≈ **$12.6k** (account equity $64,219). 2 sessions left, including today's.
+
+**Rotation test** (`2026-12-30_1515Z*`): fair ceiling 10.5%.
+- **Hold QQQ 685/690:** bootstrap **13.7%**, lognormal-18% **23.6%**, lognormal-21% 26.9%.
+  - The models use 2 full days; there are really ≈ 1.8 days left, and they overstate the odds.
+- The best alternative is the holding itself; SPY 740/750 scores 9.0% / 12.5%.
+- Hold's lognormal-18% odds are above 5%, so rule 2d doesn't apply.
+- **Market-implied:** P(QQQ ≥ 690) ≈ (C685 − C695)/10 ≈ **2.9%**; P(SPY ≥ 750) ≈ 1.4%.
+
+**Decision: HOLD.** QQQ needs +2.0% by tomorrow's close (a ≈ 1.5–2σ move).
+- Closing now would lock in ≈ $12.6k but gives up the only remaining path to the target.
+- Holding risks ≈ $4.0k of spread value; the $8.6k of sleeve cash is safe either way.
+- The mandate is to uphold the $120k target, so the asymmetry (risk $4k for a ≈ 3% shot at $126k) favours holding.
+
+**31 Dec plan (10:15 am US Eastern check, the last before the bell):**
+| QQQ at the check | Action |
+|---|---|
+| ≥ 690 with the spread ≥ $4.61 | Take profit |
+| ≥ 690 with the spread $4.40–4.61 | Close (sleeve ≥ $112k; avoids pin risk) |
+| 685–690 | Close at whatever the spread is worth (in the money but below max) |
+| < 685 | Let it expire. Closing for a few cents isn't worth it; the long 685C expires worthless with the short |
+
+- Then set up Phase 2 (Case B likely): record the opening sleeve and switch both check-ins to weekly.

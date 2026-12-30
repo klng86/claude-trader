@@ -9,13 +9,14 @@ A trading log and research repo for one goal: grow a **$50,000 USD** base portfo
 
 > ⚠️ **Paper trading only, on Alpaca.** No orders are placed, changed or cancelled on Interactive Brokers (IBKR) or any live-money account. The Alpaca paper account holds $100,000; the plan trades only a $50,000 sleeve of it.
 
-## Status (updated 29 Dec 2026, 11:15 pm SGT)
+## Status (updated 30 Dec 2026, 11:15 pm SGT)
 
 - **Phase 1 position: OPEN ✅ (rotated 28 Dec)**
   - Long **235 × QQQ 31-Dec-2026 685/690** bull call spreads at a **$0.78** net debit ($18,330). About **$8,618** of the sleeve is in cash.
   - Replaced 120 × SPY 740/750 (bought 16 Dec at $0.14, sold 28 Dec at $2.15 for +$24,120). That had replaced 60 × SPY 750/770 (17 Nov at $7.91, closed 16 Dec at $0.05).
 - **Payoff:** if QQQ ≥ 690 on 31 Dec (+2.0% from 676.8), the sleeve is worth **≈ $126,118**.
   - Breakeven: QQQ 685.78. Maximum loss: $18,330 (the sleeve keeps ≈ $8.6k).
+  - **30 Dec:** QQQ 676.43. The spread exits at $0.17 at the natural price, so the sleeve is ≈ **$12.6k**. Odds of QQQ ≥ 690 at tomorrow's close: **≈ 3%** (market). The rotation test says **hold**; tomorrow's 10:15 am US Eastern check is the last chance before the bell.
   - **29 Dec:** QQQ 678.35. The spread exits at $0.85 at the natural price, so the sleeve is ≈ **$28.6k**. Odds of QQQ ≥ 690: **11%** (market) to 24–33% (models). The rotation test says **hold**. The 28 Dec switch is ≈ +$7.5k against keeping SPY 740/750.
   - **28 Dec: ROTATED to QQQ 685/690.** The rotation test flagged QQQ 685/690 at +5.7 / +8.1 points over holding SPY 740/750, and market-implied odds agreed. Closed SPY 740/750 × 120 at a $2.15 credit; bought **235 × QQQ 31-Dec 685/690 for a $0.78 net debit** (legged in, long first). **Sleeve: spread + ≈ $8.6k cash. If QQQ ≥ 690 on 31 Dec, the sleeve ≈ $126k.** Odds ≈ 13% (market) to 20–26% (models). Take-profit at a spread of $4.61 or more.
   - **24 Dec (Christmas Eve half-day):** SPY **739.9**, at the long strike. The spread exits at $3.32 at the natural price, so the sleeve is ≈ **$41.0k (−18%)**. Odds of reaching the goal: **29–32%** (fair ceiling 34.2%). The rotation test says **hold**. The weekly scorecard says holding beat every past alternative; no recalibration.
