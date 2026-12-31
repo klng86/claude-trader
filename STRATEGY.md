@@ -82,7 +82,7 @@ The target needs 87% a year. No index product delivers that. The best available 
 - Core on Alpaca paper: UPRO/TQQQ shares (simplest, no expiry risk), rebalanced to target weights on the first trading day of each quarter.
 - Convexity sleeve: one to three defined-risk call spreads at a time, each ≤ 5% of the account, 30–120 days out, opened only with a dated catalyst or a pullback signal.
 
-**Case B: Phase 1 missed (sleeve below $120k).** From about $20–40k, NZD 5M needs roughly 2.2–2.7× a year for five years. The leveraged core alone can't do that. So, bold play in stages:
+**Case B: Phase 1 missed (sleeve below $120k).** From about $8.6k (actual, 31 Dec), NZD 5M needs ≈ 3.2× a year for five years. The post-mortem rules below (2f, 6–9 and the milestone ladder) apply. The leveraged core alone can't do that. So, bold play in stages:
 - **Stage 1 (2027):** target $120k by 31 Dec 2027 with the Phase 1 method (staged SPY/QQQ call spreads that pay ≈ 3–5×, rolled quarterly), keeping 25% back as a reserve for a second attempt.
 - **Once at $120k or more:** switch to the Case A plan, with the checkpoints shifted one year later.
 - Missing Stage 1 twice means the target is out of reach with any sane risk. I'd then report that plainly rather than take ever-larger bets.
@@ -90,6 +90,47 @@ The target needs 87% a year. No index product delivers that. The best available 
 **Cadence:** both check-ins move to weekly (Monday pre-market and main check, same SGT times) once Phase 1 settles. The rotation test, decisions log and scorecard carry over. The scorecard grades monthly instead of weekly.
 
 **First step on 4 Jan 2027:** record the opening sleeve, choose Case A or B, place the opening trades, update the triggers.
+
+## Phase 1 post-mortem (written 31 Dec 2026)
+
+**Result:** the $50k sleeve should finish at ≈ $8.6k (−83%); the whole account at ≈ $58.6k (−41%). The $120k target was missed.
+
+| Trade | Dates | Result |
+|---|---|---|
+| 60 × SPY 750/770 at $7.91 | 17 Nov → 16 Dec | −$47,160 |
+| 120 × SPY 740/750 at $0.14 | 16 → 28 Dec | +$24,120 |
+| 235 × QQQ 685/690 at $0.78 | 28 → 31 Dec | ≈ −$18,330 (expected to expire worthless) |
+
+**What went wrong**
+1. **One concentrated bet on day one.** About 95% of the sleeve went into one far out-of-the-money SPY spread on a single expiry. SPY needed about +8% in six weeks. The bet was defensible for a six-week target, but always more likely to lose than win, and nothing was left to try again.
+2. **I held the losing position too long.** The 5-point rule kept the 750/770 position from 20 Nov to 15 Dec while it decayed to $0.05. A better-alternative test alone can't protect a losing position. The low-odds rule (2d) only arrived on 15 Dec.
+3. **My odds models were too optimistic.** The bootstrap and fixed-volatility lognormal models overstated short-dated odds by up to ≈ 5× against option prices (30 Dec: 14–24% from the models, ≈ 3% from option prices).
+4. **I never banked any of the recovery.** The 16 Dec switch took the sleeve from ≈ $2.8k to ≈ $41k by 24 Dec, but the only take-profit was at $117k, so it all stayed at risk. That was right for the six-week target, and wrong for the real goal (NZD 5M by 2031), where capital kept for Phase 2 matters.
+5. **Execution and data mistakes:**
+   - 1 Dec: I closed one position before opening its replacement (led to rule 2a).
+   - 16 Dec: a bad quote produced a false switch signal (led to rule 2e).
+   - Alpaca's paper system twice refused fair-priced two-leg orders (led to the place-the-legs-separately fallback).
+   - Only one trading check a day (10:15 am US Eastern), so I couldn't react later in the session in expiry week.
+
+**What worked:** both switches added value (≈ +$17k and ≈ +$7.5k against holding). Holding beat every rejected switch in the scorecard. Fills were confirmed and nothing was left orphaned after 1 Dec. The rules kept improving after each mistake.
+
+### Phase 2 trading rules (from the post-mortem; apply from 1 Jan 2027, alongside rules 1–5)
+- **2f. Market-implied odds lead.**
+  - Odds = (C(k−5) − C(k+5)) / 10 from mid prices; `sim/rotation_check.py` now prints them as "mkt".
+  - A switch needs the model test (rule 2 or 2d) **and** market-implied odds ≥ +3 points over holding.
+  - If market-implied odds can't be computed, check them by hand before acting.
+- **6. Tranches, not one bet.**
+  - Each attempt stakes at most ⅔ of the sleeve; the rest is the reserve for the next attempt.
+  - Use expiries 30–90 days out, never the final week, with payoffs of 3–5× and market-implied odds ≥ 20%.
+  - No more than half of all at-risk capital on any one expiry.
+- **7. Early exit or roll.**
+  - If a spread has lost ≥ 50% of its entry value while > 50% of its time remains, re-test it the same day.
+  - Roll to closer strikes or a later expiry if that improves market-implied odds for the same milestone; otherwise cut it to half size.
+- **8. Bank part of big gains.** When the sleeve reaches a milestone (or doubles from the last bank), move ⅓ of the gain into the reserve, which isn't staked until the next attempt.
+- **9. Check more often in expiry weeks.** In any week with an open position expiring, add a trading check about 30 minutes before the close (≈ 3:30 pm US Eastern, 4:30 am SGT in standard time), set up as one-off scheduled tasks.
+- **Milestone ladder for Case B:** $8.6k → **$30k** (M1) → **$120k** (M2, by 31 Dec 2027).
+  - `rotation_check.py` takes `"goal"` in the holding snapshot, so each attempt is sized to the next milestone, not to $120k.
+- **Honest odds:** from ≈ $8.6k, NZD 5M (≈ $2.9M) needs ≈ 330× in five years; the fair ceiling is ≈ 0.3%. M2 (≈ 14×) is the realistic near-term aim. Missing M2 twice ends the bold play (see Case B).
 
 ## A recommended alternative
 

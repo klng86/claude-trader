@@ -54,7 +54,15 @@ def clean(q, tol=0.01):
     if q: del q[max(q)]
     return q
 
+def implied(q, k):
+    """Market-implied P(S_T >= k) from the call-price slope, (C(k-5) - C(k+5)) / 10, on mids
+    (added 31 Dec after Phase 1: the models overstated short-dated odds ~5x vs option prices)."""
+    if k - 5 not in q or k + 5 not in q: return None
+    mid = lambda x: (q[x][0] + q[x][1]) / 2
+    return max(0.0, (mid(k - 5) - mid(k + 5)) / 10)
+
 main = json.load(open(sys.argv[1]))
+GOAL = main.get("goal", GOAL)  # Phase 2 milestones (e.g. 30000) override the $120k default
 cur, d = main["cur"], main["days"]
 q0 = {int(k): v for k, v in main["q"].items()}
 exit_cash = cur["cash"] + (cur["qty"] * 100 * (q0[cur["long"]][0] - q0[cur["short"]][1]) if cur["qty"] else 0)
@@ -62,7 +70,10 @@ u0 = main.get("underlying", "SPY")
 m0 = Model(main["spot"], d, rets(main["returns"]) if "returns" in main else spy_r)
 hold = (m0.boot(cur["short"]), m0.ln(cur["short"], .18), m0.ln(cur["short"], .21)) if cur["qty"] else (0.0, 0.0, 0.0)
 print(f"{u0} {main['spot']}  days {d}  exit value (natural) ${exit_cash:,.0f}  fair ceiling {exit_cash/GOAL:.1%}")
-print(f"HOLD {u0} {cur['long']}/{cur['short']}: boot {hold[0]:.1%}  ln18 {hold[1]:.1%}  ln21 {hold[2]:.1%}")
+mi_hold = implied(clean(q0), cur["short"]) if cur["qty"] else 0.0
+fmt = lambda v: "n/a" if v is None else f"{v:.1%}"
+print(f"goal ${GOAL:,.0f}")
+print(f"HOLD {u0} {cur['long']}/{cur['short']}: boot {hold[0]:.1%}  ln18 {hold[1]:.1%}  ln21 {hold[2]:.1%}  mkt {fmt(mi_hold)}")
 
 books = [(u0, main, m0)]
 for path in sys.argv[2:]:
@@ -82,13 +93,18 @@ for und, snap, m in books:
             if deb <= 0 or w - deb <= 0: continue
             nmin = int(np.ceil((GOAL - exit_cash) / (100 * (w - deb))))
             if nmin * deb * 100 > exit_cash: continue
-            rows.append((m.boot(k2), m.ln(k2, .18), m.ln(k2, .21), und, k1, k2, deb, nmin))
+            rows.append((m.boot(k2), m.ln(k2, .18), m.ln(k2, .21), und, k1, k2, deb, nmin, implied(q, k2)))
 rows.sort(key=lambda x: -min(x[0], x[1]))
 low = hold[1] < 0.05
-print("Best alternatives (rule: " + ("LOW-ODDS: >= 2x hold AND >= +1pp on BOTH boot and ln18" if low else ">= +5pp on BOTH boot and ln18") + "):")
+print("Best alternatives (rule: " + ("LOW-ODDS: >= 2x hold AND >= +1pp on BOTH boot and ln18" if low else ">= +5pp on BOTH boot and ln18") + "; AND market-implied >= +3pp (rule 2f)):")
 for x in rows[:8]:
     if low:
         ok = all(x[i] >= 2 * hold[i] and x[i] - hold[i] >= .01 for i in (0, 1))
     else:
         ok = x[0] - hold[0] >= .05 and x[1] - hold[1] >= .05
-    print(f"  {x[3]} {x[4]}/{x[5]} debit {x[6]:.2f} x{x[7]}: boot {x[0]:.1%} ln18 {x[1]:.1%} ln21 {x[2]:.1%}  {'ROTATE' if ok else '-'}")
+    tag = "-"
+    if ok:
+        if x[8] is None or mi_hold is None: tag = "MODELS-ONLY (check market-implied by hand)"
+        elif x[8] - mi_hold >= .03: tag = "ROTATE"
+        else: tag = "- (market-implied disagrees)"
+    print(f"  {x[3]} {x[4]}/{x[5]} debit {x[6]:.2f} x{x[7]}: boot {x[0]:.1%} ln18 {x[1]:.1%} ln21 {x[2]:.1%} mkt {fmt(x[8])}  {tag}")

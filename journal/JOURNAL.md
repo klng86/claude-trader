@@ -1523,3 +1523,25 @@ Market-implied odds need live quotes; check them at 11:15 pm SGT.
 - **After the check:** record the Phase 1 result and start Phase 2 per STRATEGY.md ("Phase 2 operating plan", **Case B: missed**).
   - Opening sleeve ≈ $8.6k. Stage 1 target: $120k by 31 Dec 2027.
   - Move both check-ins to weekly from the first week of January.
+
+## 2026-12-31 — Phase 1 post-mortem and Phase 2 rule changes (asked for by the user)
+
+The user asked what went wrong in Phase 1 and what can be improved, then said "make it happen". The full post-mortem is in `STRATEGY.md` ("Phase 1 post-mortem").
+
+**Causes:**
+1. One concentrated bet on day one (750/770: −$47k).
+2. Holding a decaying position under a test built only to compare alternatives.
+3. Models ≈ 5× too optimistic on short-dated odds.
+4. No banking of the 24 Dec recovery ($41k sleeve).
+5. Execution and data mistakes, and only one trading check a day.
+
+**Changes made now:**
+- **Code:** `sim/rotation_check.py` prints market-implied odds ("mkt") for the holding and every alternative.
+  - ROTATE now also needs market-implied ≥ +3 points (rule 2f).
+  - It accepts a `"goal"` key, so attempts are sized to Phase 2 milestones.
+  - Back-tested on 28 Dec: still ROTATE (market-implied 7.8% → 13.3%). On 30 Dec: hold, with market-implied 2.9%.
+- **STRATEGY.md:**
+  - New Phase 2 rules: 2f (market-implied odds lead), 6 (tranches, ≤ ⅔ staked, 30–90-day expiries), 7 (early exit or roll at −50% with > 50% of time left), 8 (bank ⅓ of the gain at each milestone or doubling) and 9 (extra pre-close check in expiry weeks).
+  - Case B milestone ladder: $8.6k → $30k → $120k by end-2027.
+  - Honest odds stated: ≈ 0.3% fair ceiling for NZD 5M from $8.6k.
+- **Next:** tonight's expiry check settles Phase 1. Phase 2 setup follows: weekly check-ins, pre-close checks in expiry weeks, and the first Case B attempt in the first week of January.
