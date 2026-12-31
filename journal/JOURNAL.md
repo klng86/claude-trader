@@ -1508,7 +1508,7 @@ Market-implied odds need live quotes; check them at 11:15 pm SGT.
 - Option quotes: 685C 0.03 / 0.05, 690C 0.03 / 0.04, so the spread is worth ≈ $0.00–0.02.
 - Account equity is $58,109.
 
-**Odds:** QQQ needs **+3.6% today** (from 666.1) to reach 690, a ≈ 3σ+ move for one day. Lognormal odds are ≈ 0.01–0.1%; market-implied odds are effectively zero.
+**Odds:** QQQ needs **+3.6% today** (from 666.1) to reach 690, a ≈ 3σ+ move for one day. Lognormal odds are ≈ 0.1–1% (18–24% volatility); market-implied odds are effectively zero.
 - **Phase 1 will almost certainly miss the $120k target.**
 
 **Expected settlement:** both legs expire out of the money, so the sleeve is the **≈ $8,606** of cash.
