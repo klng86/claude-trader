@@ -25,6 +25,7 @@
   - Never point it at `api.alpaca.markets` (live).
 
 ## Schedule
+- **From 1 Jan 2027 (Phase 2): weekly, Mondays only**, same SGT times. Add one-off pre-close checks in expiry weeks (rule 9).
 - **9:40 pm SGT, pre-market prep (read-only):**
   - Covers news, economic data and SPY's pre-market price.
   - Writes a "Today's plan" entry in the journal.
