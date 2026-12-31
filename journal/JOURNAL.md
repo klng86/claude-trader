@@ -1498,3 +1498,28 @@ Market-implied odds need live quotes; check them at 11:15 pm SGT.
 | < 685 | Let it expire. Closing for a few cents isn't worth it; the long 685C expires worthless with the short |
 
 - Then set up Phase 2 (Case B likely): record the opening sleeve and switch both check-ins to weekly.
+
+## 2026-12-31 — Pre-market prep (9:40 pm SGT / 8:40 am US Eastern): Phase 1 expiry day
+
+**Account:** PA3U4098Z (paper) confirmed. Positions match: long 235 × QQQ 685C, short 235 × 690C (expire today). No open orders.
+
+**30 Dec close:** **QQQ 669.63** (−0.75%); SPY 729.61 (−0.9%); IWM 262.45 (−1.6%). AI jitters dragged the market before the FOMC minutes.
+- QQQ is **666.1 pre-market (−0.5%)**.
+- Option quotes: 685C 0.03 / 0.05, 690C 0.03 / 0.04, so the spread is worth ≈ $0.00–0.02.
+- Account equity is $58,109.
+
+**Odds:** QQQ needs **+3.6% today** (from 666.1) to reach 690, a ≈ 3σ+ move for one day. Lognormal odds are ≈ 0.01–0.1%; market-implied odds are effectively zero.
+- **Phase 1 will almost certainly miss the $120k target.**
+
+**Expected settlement:** both legs expire out of the money, so the sleeve is the **≈ $8,606** of cash.
+- Sleeve result: $50,000 → ≈ $8.6k (**−83%**).
+- Account: $100,000 → ≈ $58.6k (−41.4%).
+
+### Today's plan (11:15 pm SGT / 10:15 am US Eastern, the last check before the bell)
+- Confirm the `PA` account and positions; save snapshots; run the rotation test for the record.
+  - Any 31 Dec alternative needs a same-day move just as extreme, so no rotation makes sense.
+- **If QQQ < 685 (expected):** let both legs expire worthless. There's no assignment risk with the short 690C at least $5 out of the money. Closing for about a cent each isn't worth the fees and fill hassle.
+- **If QQQ rallies to 685 or above (very unlikely):** close at the check per the 31-Dec rule; take profit if the spread is ≥ $4.61.
+- **After the check:** record the Phase 1 result and start Phase 2 per STRATEGY.md ("Phase 2 operating plan", **Case B: missed**).
+  - Opening sleeve ≈ $8.6k. Stage 1 target: $120k by 31 Dec 2027.
+  - Move both check-ins to weekly from the first week of January.
