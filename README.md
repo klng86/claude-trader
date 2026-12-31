@@ -9,13 +9,14 @@ A trading log and research repo for one goal: grow a **$50,000 USD** base portfo
 
 > ⚠️ **Paper trading only, on Alpaca.** No orders are placed, changed or cancelled on Interactive Brokers (IBKR) or any live-money account. The Alpaca paper account holds $100,000; the plan trades only a $50,000 sleeve of it.
 
-## Status (updated 30 Dec 2026, 11:15 pm SGT)
+## Status (updated 31 Dec 2026, 11:15 pm SGT)
 
 - **Phase 1 position: OPEN ✅ (rotated 28 Dec)**
   - Long **235 × QQQ 31-Dec-2026 685/690** bull call spreads at a **$0.78** net debit ($18,330). About **$8,618** of the sleeve is in cash.
   - Replaced 120 × SPY 740/750 (bought 16 Dec at $0.14, sold 28 Dec at $2.15 for +$24,120). That had replaced 60 × SPY 750/770 (17 Nov at $7.91, closed 16 Dec at $0.05).
 - **Payoff:** if QQQ ≥ 690 on 31 Dec (+2.0% from 676.8), the sleeve is worth **≈ $126,118**.
   - Breakeven: QQQ 685.78. Maximum loss: $18,330 (the sleeve keeps ≈ $8.6k).
+  - **31 Dec, Phase 1 ended: target missed.** QQQ 665.5 at the last check. Short 690C bought back at $0.01; the long 685C expires worthless (or sells for ≈ $470). **Sleeve ≈ $8.4k (−83%); account $58.3k (−41.7%).** Phase 2 (Case B) begins: weekly Monday check-ins from 4 Jan 2027, milestones $30k → $120k by end-2027.
   - **31 Dec (pre-market):** QQQ 666 pre-market needs +3.6% today, so Phase 1 is set to miss; the sleeve should settle at ≈ $8.6k. **Post-mortem and Phase 2 rule changes** are in `STRATEGY.md` (market-implied odds lead, tranches, early exit or roll, banking gains, pre-close checks in expiry weeks, milestones $30k → $120k).
   - **30 Dec:** QQQ 676.43. The spread exits at $0.17 at the natural price, so the sleeve is ≈ **$12.6k**. Odds of QQQ ≥ 690 at tomorrow's close: **≈ 3%** (market). The rotation test says **hold**; tomorrow's 10:15 am US Eastern check is the last chance before the bell.
   - **29 Dec:** QQQ 678.35. The spread exits at $0.85 at the natural price, so the sleeve is ≈ **$28.6k**. Odds of QQQ ≥ 690: **11%** (market) to 24–33% (models). The rotation test says **hold**. The 28 Dec switch is ≈ +$7.5k against keeping SPY 740/750.

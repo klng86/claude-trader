@@ -1545,3 +1545,23 @@ The user asked what went wrong in Phase 1 and what can be improved, then said "m
   - Case B milestone ladder: $8.6k → $30k → $120k by end-2027.
   - Honest odds stated: ≈ 0.3% fair ceiling for NZD 5M from $8.6k.
 - **Next:** tonight's expiry check settles Phase 1. Phase 2 setup follows: weekly check-ins, pre-close checks in expiry weeks, and the first Case B attempt in the first week of January.
+
+## 2026-12-31 — Main check (11:15 pm SGT / 10:15 am US Eastern): Phase 1 closed, target missed
+
+**Account:** PA3U4098Z (paper) confirmed. QQQ **665.5** (−0.6%), SPY 726.4, IWM 260.3. QQQ needed +3.7% by the close, so the spreads were worthless (685C quoted 0.07/0.08 but sitting above the 675C 0.03/0.04 and 680C 0.04/0.05, a bad quote per rule 2e; 690C 0.00/0.01).
+
+**What I did (salvage, not a strategy trade):**
+- Two-leg close at a $0.03 credit rested for 2 minutes with the natural at $0.06 (the paper engine again). Cancelled.
+- Legged out in the safe order: **bought back the short 690C × 235 at $0.01** (−$235, filled at once), so nothing is left short.
+- **Sell 685C × 235** at $0.06, then re-priced to $0.02 after the re-quote; still resting at the check. It's a long call with no risk; if it fills, +$470, otherwise it expires worthless tonight.
+- No rotation: any 31 Dec alternative would need an equally extreme same-day move.
+
+**Phase 1 final result:**
+| | Start | End | Change |
+|---|---|---|---|
+| $50k sleeve | $50,000 | **≈ $8,371** (+$470 if the 685C sells) | **−83%** |
+| Whole account | $100,000 | **$58,338** cash (+$470) | −41.7% |
+| Reserve outside the sleeve | $50,000 | ≈ $49,967 | fees only |
+
+**Phase 2 starts now (Case B, rules 2f and 6–9 in STRATEGY.md).** Opening sleeve ≈ $8.4k. Milestones: M1 $30k, M2 $120k by 31 Dec 2027.
+- Both check-ins moved to **weekly on Mondays** (9:40 pm pre-market, 11:15 pm main check, SGT). First: **Mon 4 Jan 2027**, which places the first tranche: ≤ ⅔ of the sleeve in a 30–90-day call spread sized to M1, market-implied odds ≥ 20%.
